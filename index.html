@@ -1,0 +1,1519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Sawt — Speak every day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e12; --bg2:#0f151c; --card:#141d26; --card2:#1a2531; --line:#243140;
+  --ink:#f2f6f3; --mut:#9fb0ad; --dim:#6e807c;
+  --lime:#c8f169; --lime-ink:#16210a; --teal:#3fd9c0; --amber:#ffc46b; --rose:#ff8a7a; --violet:#b7a6ff;
+  --r:18px; --nav-h:68px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16px;line-height:1.5;
+  padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px)}
+h1,h2,h3,.disp{font-family:"Sora",sans-serif;line-height:1.12;margin:0}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;min-height:40px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+input,textarea,select{font:inherit;color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(10,14,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:12px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Sora";font-weight:800;font-size:22px;letter-spacing:-.02em}
+.logo .mark{width:36px;height:36px;border-radius:11px;background:var(--lime);display:grid;place-items:center;flex:none}
+.logo small{display:block;font-family:"Public Sans";font-weight:500;font-size:11px;color:var(--mut);letter-spacing:.04em}
+.hbar .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;min-height:36px;white-space:nowrap}
+.logo small{white-space:nowrap}
+@media(max-width:480px){.logo small{display:none}.pill{font-size:13px;padding:7px 10px}}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.iconbtn{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.iconbtn svg{width:20px;height:20px}
+/* views */
+.view{display:none;padding:22px 0 8px;animation:in .25s ease}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}html{scroll-behavior:auto}}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.hero h1{font-size:clamp(30px,7vw,46px);font-weight:800;letter-spacing:-.03em;margin:8px 0 6px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{color:var(--mut);margin:0;max-width:52ch}
+/* today session */
+.today{margin-top:20px;background:linear-gradient(140deg,#18251a,#121c26 60%);border:1px solid #2c4034;border-radius:24px;padding:20px}
+.today .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.today h2{font-size:22px}
+.timer{font-family:"Sora";font-weight:800;font-size:34px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.steps{display:grid;gap:10px;margin-top:16px}
+@media(min-width:760px){.steps{grid-template-columns:1fr 1fr}}
+.step{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:rgba(10,14,18,.45);border:1px solid var(--line);border-radius:16px;padding:14px}
+.step .n{width:34px;height:34px;border-radius:10px;background:var(--card2);display:grid;place-items:center;font-weight:800;font-family:"Sora";flex:none}
+.step.done .n{background:var(--lime);color:var(--lime-ink)}
+.step b{display:block;font-size:15px}
+.step span{color:var(--mut);font-size:13px}
+.step .go{margin-left:auto;color:var(--lime);font-weight:700;font-size:14px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--lime);color:var(--lime-ink);font-weight:700;border-radius:14px;padding:12px 20px;min-height:48px;font-size:15px}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:9px 14px;min-height:42px;font-size:14px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:default}
+/* stat strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+@media(max-width:560px){.strip{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.stat b{font-family:"Sora";font-size:26px;display:block;line-height:1.1}
+.stat span{color:var(--mut);font-size:12.5px}
+/* sections & cards */
+.sec{margin-top:30px}
+.sec>h2{font-size:21px;margin-bottom:4px}
+.sec>p{color:var(--mut);margin:0 0 14px;font-size:14.5px}
+.grid{display:grid;gap:12px}
+@media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.grid.three{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:left;width:100%;display:block}
+button.card:active{transform:scale(.99)}
+.card .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--card2);color:var(--teal)}
+.card .tag.fr{color:var(--violet)}
+.card .tag.done{color:var(--lime)}
+.card h3{font-size:17px;margin:10px 0 4px}
+.card p{color:var(--mut);font-size:14px;margin:0}
+.card .meta{margin-top:12px;display:flex;gap:14px;color:var(--dim);font-size:13px;font-weight:600}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{padding:9px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;min-height:42px}
+.chip.on{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+/* conversation */
+.convhead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.convhead h2{font-size:20px}
+.back{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.progress{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:14px 0 18px}
+.progress i{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .35s ease}
+.chat{display:grid;gap:12px}
+.bubble{max-width:88%;padding:14px 16px;border-radius:20px;font-size:16.5px}
+.bubble.partner{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;justify-self:start}
+.bubble.me{background:#22301c;border:1px solid #35492a;border-bottom-right-radius:6px;justify-self:end}
+.bubble .who{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.bubble.me .who{color:#9db98a}
+.listen{display:inline-flex;align-items:center;gap:7px;margin-top:10px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13.5px;min-height:38px}
+.listen svg{width:16px;height:16px}
+.hint{color:var(--mut);font-size:14px;background:var(--bg2);border:1px dashed var(--line);border-radius:14px;padding:12px 14px}
+.hint b{color:var(--amber)}
+.answer{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.microw{display:flex;align-items:center;gap:14px}
+.mic{width:68px;height:68px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;flex:none;box-shadow:0 0 0 0 rgba(200,241,105,.5)}
+.mic svg{width:30px;height:30px}
+.mic.rec{background:var(--rose);color:#2b0f0a;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,138,122,.45)}100%{box-shadow:0 0 0 18px rgba(255,138,122,0)}}
+@media (prefers-reduced-motion:reduce){.mic.rec{animation:none}}
+.microw .lbl b{display:block}
+.microw .lbl span{color:var(--mut);font-size:13.5px}
+.transcript{margin-top:14px;min-height:26px;font-size:16px}
+.transcript:empty::before{content:"Your words will appear here…";color:var(--dim)}
+textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:13px;min-height:76px;resize:vertical;margin-top:12px}
+.rowbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.linkbtn{color:var(--teal);font-weight:700;padding:10px 4px;min-height:42px}
+.feedback{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.score{font-family:"Sora";font-weight:800;font-size:30px}
+.kw{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.kw span{padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700}
+.kw .hit{background:#22301c;color:var(--lime);border:1px solid #3c5a2c}
+.kw .miss{background:#2e1d1a;color:var(--rose);border:1px solid #5a342c}
+.model{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:10px}
+.model .who{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.model.strong{border-color:#3c5a2c}
+.vocab{display:grid;gap:8px;margin-top:12px}
+.vocab div{display:flex;justify-content:space-between;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14.5px}
+.vocab b{color:var(--lime)}
+.vocab span{color:var(--mut);text-align:right}
+/* shadowing */
+.phrase{font-family:"Sora";font-size:clamp(21px,5.4vw,29px);font-weight:700;line-height:1.3;margin:14px 0 6px}
+.phrase .w{border-radius:6px;padding:0 2px}
+.phrase .w.ok{color:var(--lime)}
+.phrase .w.no{color:var(--rose);text-decoration:underline dotted}
+.meaning{color:var(--mut)}
+/* flashcards */
+.flash{background:linear-gradient(150deg,#16202b,#101820);border:1px solid var(--line);border-radius:24px;padding:30px 22px;text-align:center;min-height:250px;display:flex;flex-direction:column;justify-content:center;gap:8px;width:100%}
+.flash .word{font-family:"Sora";font-size:clamp(28px,7vw,40px);font-weight:800}
+.flash .ex{color:var(--mut);font-size:15px}
+.flash .mean{font-size:19px;color:var(--teal);font-weight:600}
+.flash .tap{color:var(--dim);font-size:13px;font-weight:600}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+.grade{border-radius:14px;padding:12px 4px;font-weight:700;background:var(--card);border:1px solid var(--line);min-height:56px}
+.grade small{display:block;color:var(--mut);font-weight:500;font-size:11.5px}
+.grade.g1{border-color:#5a342c}.grade.g4{border-color:#3c5a2c}
+/* drills */
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-top:10px;font-size:16px;font-weight:600;min-height:52px}
+.opt.right{background:#22301c;border-color:#4a7038;color:var(--lime)}
+.opt.wrong{background:#2e1d1a;border-color:#6e3a30;color:var(--rose)}
+.why{margin-top:14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--mut)}
+.why b{color:var(--ink)}
+.qtext{font-family:"Sora";font-size:clamp(19px,5vw,25px);font-weight:700;line-height:1.35}
+.qtext .blank{color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+td:first-child{font-weight:700;color:var(--lime)}
+input[type=text]{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-height:48px}
+.verbgrid{display:grid;gap:10px}
+@media(min-width:680px){.verbgrid{grid-template-columns:1fr 1fr}}
+/* stats */
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:16px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;max-width:44px;background:var(--card2);border-radius:8px 8px 3px 3px;min-height:5px}
+.bar.today i{background:var(--lime)}
+.bar span{font-size:11.5px;color:var(--dim);font-weight:700}
+/* settings */
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:12px}
+.setrow b{display:block}.setrow span{color:var(--mut);font-size:13.5px}
+select{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px}
+input[type=range]{width:150px;accent-color:var(--lime);min-height:40px}
+.switch{width:56px;height:34px;border-radius:99px;background:var(--card2);border:1px solid var(--line);position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--mut);transition:.2s}
+.switch.on{background:#35492a}.switch.on::after{left:25px;background:var(--lime)}
+.note{color:var(--mut);font-size:14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px}
+.empty{text-align:center;padding:38px 18px;color:var(--mut)}
+.empty b{color:var(--ink);font-family:"Sora";font-size:19px;display:block;margin-bottom:6px}
+/* bottom nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(13,18,24,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.navin{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+.navbtn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px 8px;color:var(--dim);font-size:11.5px;font-weight:700;min-height:var(--nav-h)}
+.navbtn svg{width:23px;height:23px}
+.navbtn.on{color:var(--lime)}
+.bigtimer{font-family:"Sora";font-size:64px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0}
+.promptbox{font-family:"Sora";font-size:clamp(20px,5.5vw,28px);font-weight:700;line-height:1.3;margin:12px 0}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+.check input{width:22px;height:22px;accent-color:var(--lime);flex:none}
+audio{width:100%;margin-top:12px}
+footer{color:var(--dim);font-size:13px;text-align:center;padding:26px 18px 6px}
+</style>
+</head>
+<body>
+<header><div class="wrap hbar">
+  <div class="logo"><span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16210a" stroke-width="2.6" stroke-linecap="round"><path d="M4 10v4M8.5 6v12M13 3v18M17.5 7v10M21 10v4"/></svg></span>
+  <span>Sawt<small>SPEAK EVERY DAY · EN + FR</small></span></div>
+  <div class="sp"></div>
+  <span class="pill" id="streakPill" title="Day streak"><span class="dot"></span><span id="streakNum">0</span>&nbsp;day streak</span>
+  <button class="iconbtn" id="statsBtn" aria-label="Statistics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></button>
+  <button class="iconbtn" id="settingsBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
+</div></header>
+
+<main class="wrap">
+  <!-- HOME -->
+  <section class="view on" id="view-home">
+    <div class="hero">
+      <div class="eyebrow" id="todayDate">Today</div>
+      <h1>Hder, Naçr.<br>Ten minutes, <em>out loud.</em></h1>
+      <p>One real scenario from your life, shadowing, words and a drill. Speaking first — reading alone does not build a voice.</p>
+    </div>
+    <div class="today">
+      <div class="row">
+        <div><h2>Session of the day</h2><p style="color:var(--mut);margin:4px 0 0;font-size:14px" id="sessionSub">4 steps · about 10 minutes</p></div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="timer" id="timer">10:00</div>
+          <button class="btn small" id="timerBtn">Start</button>
+        </div>
+      </div>
+      <div class="steps" id="todaySteps"></div>
+    </div>
+    <div class="strip" id="homeStats"></div>
+    <div class="sec">
+      <h2>Talk — your scenarios</h2>
+      <p>English for your projects and the gym, French for ISTA and setter calls. Tap one and answer out loud.</p>
+      <div class="grid" id="homeScenarios"></div>
+      <div class="rowbtns"><button class="btn ghost" data-goto="talk">See all 18 scenarios</button></div>
+    </div>
+    <div class="sec">
+      <h2>Train the weak points</h2>
+      <p>Past tenses, articles, prepositions — the three things that slip when you speak fast.</p>
+      <div class="grid three" id="homeDrills"></div>
+    </div>
+  </section>
+
+  <!-- TALK -->
+  <section class="view" id="view-talk">
+    <div id="talkList">
+      <div class="eyebrow">Conversation</div>
+      <h1 class="disp" style="font-size:30px;margin:8px 0 6px">Choose a scenario</h1>
+      <p style="color:var(--mut);margin:0">You hear the other person, you answer with your voice. Feedback checks your key words — honest, not flattering.</p>
+      <div class="chiprow" id="langChips">
+        <button class="chip on" data-lang="all">All</button>
+        <button class="chip" data-lang="en">English · 12</button>
+        <button class="chip" data-lang="fr">Français · 6</button>
+      </div>
+      <div class="grid" id="scenarioGrid"></div>
+    </div>
+    <div id="conv" hidden>
+      <div class="convhead">
+        <button class="back" id="convBack" aria-label="Back to scenarios"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div><h2 id="convTitle"></h2><div style="color:var(--mut);font-size:13.5px" id="convSub"></div></div>
+      </div>
+      <div class="progress"><i id="convProg" style="width:0%"></i></div>
+      <div class="chat" id="chat"></div>
+      <div id="convEnd"></div>
+    </div>
+  </section>
+
+  <!-- SHADOWING -->
+  <section class="view" id="view-shadow">
+    <div class="eyebrow">Shadowing</div>
+    <h1 class="disp" style="font-size:30px;margin:8px 0 6px">Copy the voice</h1>
+    <p style="color:var(--mut);margin:0">Listen, then repeat immediately — same rhythm, same speed. Do not translate in your head.</p>
+    <div class="chiprow" id="shadowChips">
+      <button class="chip on" data-lang="en">English</button>
+      <button class="chip" data-lang="fr">Français</button>
+    </div>
+    <div id="shadowBox"></div>
+  </section>
+
+  <!-- WORDS -->
+  <section class="view" id="view-words">
+    <div class="eyebrow">Vocabulary · spaced repetition</div>
+    <h1 class="disp" style="font-size:30px;margin:8px 0 6px">Words that come back</h1>
+    <p style="color:var(--mut);margin:0" id="wordsSub"></p>
+    <div id="flashBox" style="margin-top:18px"></div>
+    <div class="sec">
+      <h2>Your deck</h2>
+      <p id="deckSub"></p>
+      <div class="vocab" id="deckList"></div>
+    </div>
+  </section>
+
+  <!-- DRILLS -->
+  <section class="view" id="view-drills">
+    <div class="eyebrow">Drills</div>
+    <h1 class="disp" style="font-size:30px;margin:8px 0 6px">Fix the slips</h1>
+    <p style="color:var(--mut);margin:0">Short, targeted, corrected instantly. Say each full sentence out loud after you answer.</p>
+    <div class="chiprow" id="drillChips">
+      <button class="chip on" data-cat="past">Past tenses</button>
+      <button class="chip" data-cat="articles">Articles</button>
+      <button class="chip" data-cat="prep">Prepositions</button>
+      <button class="chip" data-cat="verbs">Irregular verbs</button>
+    </div>
+    <div id="drillBox"></div>
+  </section>
+
+
+  <!-- 1 MINUTE -->
+  <section class="view" id="view-minute">
+    <div class="eyebrow">Sawt · solo speaking</div>
+    <h1 class="disp" style="font-size:30px;margin:8px 0 6px">1 Minute</h1>
+    <p style="color:var(--mut);margin:0">One topic. No script. Speak until the timer ends, then look at honest local measures — counted on this device, not AI.</p>
+    <div id="minuteBox" style="margin-top:16px"></div>
+    <div class="sec"><h2>Your last rounds</h2><p>Words per minute, last 10 saved rounds.</p><div class="card"><div class="bars" id="minuteChart"></div></div><div class="vocab" id="minuteHistory" style="margin-top:12px"></div></div>
+  </section>
+  <!-- STATS -->
+  <section class="view" id="view-stats">
+    <div class="eyebrow">Progress</div>
+    <h1 class="disp" style="font-size:30px;margin:8px 0 14px">Your numbers</h1>
+    <div class="strip" id="statsGrid"></div>
+    <div class="sec card" style="margin-top:16px">
+      <h2 style="font-size:18px">Last 7 days</h2>
+      <p style="color:var(--mut);font-size:13.5px;margin:4px 0 0">Activities finished per day. One bar a day is the whole game.</p>
+      <div class="bars" id="weekBars"></div>
+    </div>
+    <div class="sec">
+      <h2>Scenarios finished</h2>
+      <p id="doneSub"></p>
+      <div class="vocab" id="doneList"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="view-settings">
+    <div class="eyebrow">Settings</div>
+    <h1 class="disp" style="font-size:30px;margin:8px 0 6px">Make it yours</h1>
+    <div class="setrow"><div><b>Main language</b><span>Shown first on the home screen</span></div>
+      <select id="setLang" aria-label="Main language"><option value="en">English</option><option value="fr">Français</option></select></div>
+    <div class="setrow"><div><b>Voice speed</b><span id="rateLbl">Normal</span></div>
+      <input type="range" id="setRate" min="0.6" max="1.2" step="0.05" aria-label="Voice speed"></div>
+    <div class="setrow"><div><b>Auto-play the other person</b><span>Each new line is spoken automatically</span></div>
+      <button class="switch" id="setAuto" aria-label="Toggle auto-play"></button></div>
+    <div class="setrow"><div><b>Test the voices</b><span>Hear English and French once</span></div>
+      <button class="btn ghost small" id="testVoice">Play</button></div>
+    <div class="note" id="micNote"></div>
+    <div class="note">Progress, streak, word intervals and 1 Minute history are saved on this device only. No account, no key. One honest limit: browser speech transcription may use the browser vendor's service (for example Google in Chrome) — the measures are counted locally, the transcription is the browser's. Typing sends nothing. If the microphone is blocked (some browsers block it on local files), every exercise still works by typing.</div>
+    <div class="setrow"><div><b>Reset everything</b><span>Streak, stats and word progress</span></div>
+      <button class="btn ghost small" id="resetBtn" style="color:var(--rose)">Reset</button></div>
+  </section>
+
+  <footer>Sawt — built for Naçr. Ten honest minutes beat one perfect hour next week.</footer>
+</main>
+
+<nav><div class="navin" id="nav">
+  <button class="navbtn on" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button class="navbtn" data-view="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>Talk</button>
+  <button class="navbtn" data-view="minute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>1 Min</button>
+  <button class="navbtn" data-view="shadow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8.5 6v12M13 3v18M17.5 7v10M21 10v4"/></svg>Shadow</button>
+  <button class="navbtn" data-view="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>Words</button>
+  <button class="navbtn" data-view="drills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Drills</button>
+</div></nav>
+<script>
+"use strict";
+/* ============ state (localStorage, on-device only) ============ */
+var LS_KEY="sawt-v1";
+function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+var S;
+try{S=JSON.parse(localStorage.getItem(LS_KEY))||null;}catch(e){S=null;}
+if(!S||typeof S!=="object")S={};
+S.streak=S.streak||0;S.lastDay=S.lastDay||"";S.sessions=S.sessions||0;S.minutes=S.minutes||0;
+S.wordsReviewed=S.wordsReviewed||0;S.completed=S.completed||{};S.srs=S.srs||{};S.activity=S.activity||{};
+S.drillRight=S.drillRight||0;S.drillTotal=S.drillTotal||0;S.todaySteps=S.todaySteps||{};
+S.settings=Object.assign({lang:"en",rate:0.95,autoplay:true},S.settings||{});
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}}
+function bumpActivity(){
+  var t=todayStr();
+  if(S.lastDay!==t){
+    var y=new Date();y.setDate(y.getDate()-1);
+    S.streak=(S.lastDay===todayStr(y))?S.streak+1:1;
+    S.lastDay=t;
+  }
+  S.activity[t]=(S.activity[t]||0)+1;
+  save();renderStreak();
+}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function daySeed(){var t=todayStr().split("-");return (+t[0])*372+(+t[1])*31+(+t[2]);}
+
+/* ============ speech ============ */
+var VOICES=[];
+function loadVoices(){try{VOICES=window.speechSynthesis?speechSynthesis.getVoices():[];}catch(e){VOICES=[];}}
+if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function speak(text,lang){
+  if(!window.speechSynthesis)return;
+  try{
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang=(lang==="fr")?"fr-FR":"en-US";
+    u.rate=S.settings.rate;
+    var v=VOICES.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(u.lang.slice(0,2))===0;})[0];
+    if(v)u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+var activeRec=null;
+function listen(lang,onText,onEnd,onError){
+  if(!SR){onError("unsupported");return null;}
+  try{
+    var r=new SR();
+    r.lang=(lang==="fr")?"fr-FR":"en-US";
+    r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+    var finalText="";
+    r.onresult=function(ev){
+      var interim="";
+      for(var i=ev.resultIndex;i<ev.results.length;i++){
+        if(ev.results[i].isFinal)finalText+=ev.results[i][0].transcript;
+        else interim+=ev.results[i][0].transcript;
+      }
+      onText((finalText+" "+interim).trim(),!!finalText);
+    };
+    r.onerror=function(ev){onError(ev.error||"error");};
+    r.onend=function(){activeRec=null;onEnd(finalText.trim());};
+    activeRec=r;r.start();return r;
+  }catch(e){onError("error");return null;}
+}
+function stopListen(){if(activeRec){try{activeRec.stop();}catch(e){}activeRec=null;}}
+var MIC_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+var PLAY_SVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
+</script>
+<script>
+/* ============ scenarios: 12 EN + 6 FR, written for Naçr's life ============ */
+var SCENARIOS=[
+{id:"casa",lang:"en",title:"A visitor in Casablanca",place:"Old medina · street",level:"B1",desc:"A tourist asks you for directions. Be the local who actually helps.",
+vocab:[["the tramway","le tramway"],["crowded","bondé, plein de monde"],["nearby","à proximité"],["to get lost","se perdre"]],
+turns:[
+["Excuse me! Is this the way to the old medina?","Say yes, give one landmark, estimate the walk.",["medina","minutes","walk"],"Yes, the medina is five minutes from here. Walk straight, then turn left.","Yes — keep walking straight for about five minutes, turn left at the big mosque, and the medina entrance is right there."],
+["Thank you. Is it safe to walk there at night?","Answer honestly: busy areas yes, quiet streets careful.",["safe","busy","night"],"Yes, it is safe because many people are there at night.","The main streets stay busy and safe at night. Just avoid the quiet side streets and keep your phone in your pocket."],
+["What should I eat while I'm here?","Recommend one dish and say why.",["try","tagine","because"],"You should try a chicken tagine because it is delicious.","You have to try a chicken tagine with preserved lemon — it is slow-cooked, so the meat falls apart."],
+["How do I get to the Hassan II Mosque from here?","Mention the tramway or a taxi and the price idea.",["tramway","taxi","mosque"],"Take the tramway, it stops near the mosque.","Take the tramway toward Ain Diab and get off near the mosque, or grab a small red taxi — it should cost around twenty dirhams."],
+["People here seem very friendly. Is that normal?","Agree and give a small example.",["friendly","people","help"],"Yes, people in Casablanca are friendly and they like to help.","Yes, that is normal here. If you look lost, someone will probably stop and help you before you even ask."],
+["I'm only here for two days. What must I see?","Pick two places, not ten.",["visit","medina","ocean"],"Visit the medina and walk near the ocean at sunset.","With two days, do the medina in the morning and the Corniche at sunset — the ocean light there is something else."],
+["Last question — where can I buy good argan oil?","Warn about fake products, suggest a real shop.",["shop","real","price"],"Buy it in a real shop and check the price first.","Buy it from a proper cooperative shop, not the first stall you see — real argan oil is never cheap, so a very low price means it is mixed."]]},
+{id:"gym",lang:"en",title:"At the gym",place:"Training floor",level:"B1",desc:"Ask for a spot, talk program, protein and progress — your real routine.",
+vocab:[["a spot","une aide pour la dernière répétition"],["to bulk up","prendre de la masse"],["sore","courbaturé"],["a set","une série"]],
+turns:[
+["Hey man, are you using this bench?","Say how many sets you have left.",["sets","left","minutes"],"I have two sets left, about five minutes.","Two sets left — give me five minutes and the bench is yours. We can even share it if you want."],
+["Can you spot me on this last set?","Agree and ask how many reps he wants.",["sure","reps","help"],"Sure, I can help you. How many reps do you want?","Of course. How many reps are you aiming for? I'll only touch the bar if it stops moving."],
+["What program are you following right now?","Name your split: upper / lower, four days.",["upper","lower","four","week"],"I do upper and lower body, four days a week.","I'm running an upper-lower split, four sessions a week. It lets me hit every muscle twice without living in the gym."],
+["You look leaner than last month. Are you cutting?","Explain: lean bulk, eating more, slow gain.",["eating","more","gain","slowly"],"No, I am eating more to gain muscle slowly.","Actually the opposite — I'm in a small surplus, eating more to gain slowly. I want size without losing the definition."],
+["How much protein do you eat per day?","Give your number and your main sources.",["grams","protein","eggs","chicken"],"About 120 grams of protein. I eat eggs, chicken and milk.","Around 120 grams a day, mostly eggs, chicken, sardines and milk. Cheap food, but it works."],
+["My chest is not growing. What am I doing wrong?","Give one concrete fix: progressive overload or food.",["weight","add","eat","sleep"],"Add a little weight every week and eat more.","Two usual problems: you are not adding weight over time, or you are not eating enough to grow. Fix both, and sleep — muscle is built at night."],
+["See you Friday for upper body?","Confirm, set a time.",["friday","see","six"],"Yes, see you Friday at six.","Friday, six o'clock. I'll bring the energy, you bring the spot."]]},
+{id:"ista-en",lang:"en",title:"ISTA classmate",place:"ISTA Inara · break",level:"B1",desc:"Talk studies, the project and exams with a classmate, in English.",
+vocab:[["a deadline","une date limite"],["to hand in","rendre, remettre"],["a grade","une note"],["overwhelmed","débordé"]],
+turns:[
+["Did you finish your part of the project?","Say what is done and what is still missing.",["finished","part","still"],"I finished my part, but I still need the pictures.","My part is finished — I just still need the screenshots before I can hand it in."],
+["The teacher moved the deadline to Monday. Did you hear?","React and say your plan for the weekend.",["monday","weekend","work"],"Monday? Then I will work on it this weekend.","Monday? That changes everything. I'll finish my slides this weekend so we are not stressed on Sunday night."],
+["Which module is the hardest for you this year?","Name one and explain why.",["hardest","because","accounting"],"Accounting is the hardest because there are many rules.","For me it is accounting — not because it is impossible, but because every rule has an exception."],
+["Are you planning to work after the diploma, or study more?","Talk about remote work and your own projects.",["work","remote","project"],"I want remote work and to build my own project.","Both, honestly: remote sales work to earn, and my own projects on the side. The diploma is a base, not the destination."],
+["You speak English better than last year. What did you do?","Explain your method: speaking daily, ten minutes.",["speak","every","day","minutes"],"I speak English every day for ten minutes.","I stopped only reading and started speaking out loud every day — ten minutes, but every single day. That changed everything."],
+["Can you explain this exercise to me before class?","Agree, keep it simple, offer a time.",["explain","simple","before"],"Yes, I can explain it simply before class.","Sure. It looks hard, but the logic is simple — give me five minutes before class and you'll get it."],
+["Good luck for the exam tomorrow!","Thank them, say how you prepared.",["thanks","revised","chapters"],"Thanks, I revised all the chapters yesterday.","Thanks — I revised chapter by chapter, so whatever comes, I've seen it before. Good luck to you too."]]},
+{id:"silkroot",lang:"en",title:"Selling SilkRoot",place:"Customer chat",level:"B2",desc:"Pitch your natural depilatory cream: benefits, price, objections.",
+vocab:[["smooth skin","une peau douce"],["natural ingredients","ingrédients naturels"],["to apply","appliquer"],["sensitive skin","peau sensible"]],
+turns:[
+["Hi, I saw your cream. What exactly does it do?","One clear sentence: removes hair in five minutes, no pain.",["removes","hair","minutes","pain"],"It removes hair in five minutes, without pain.","SilkRoot removes unwanted hair in five minutes — no razor, no waxing pain, just smooth skin."],
+["Is it really made with natural ingredients?","Confirm, mention argan / natural base, all skin types.",["natural","argan","skin"],"Yes, it has natural ingredients like argan oil.","Yes, the formula is built on natural ingredients, including argan, and it suits all skin types, even sensitive skin."],
+["How do I use it? Is it complicated?","Three steps: apply, wait, rinse.",["apply","wait","rinse"],"Apply the cream, wait five minutes, then rinse with water.","Simple: apply a thick layer, wait five minutes, then rinse with lukewarm water. That's it — no technique to learn."],
+["How much is it, and is delivery included?","Give both prices: 149 and 189 dirhams.",["dirhams","delivery","price"],"The price is 149 dirhams, or 189 for two.","One tube is 149 dirhams, and most customers take two for 189 because delivery is faster that way and they save money."],
+["I'm afraid it will irritate my skin.","Reassure: test on a small area first, gentle formula.",["test","small","gentle"],"Test it on a small area first. The formula is gentle.","That is a fair worry. Test it on a small area first — the formula is gentle, and if your skin reacts, you stop and we refund you."],
+["Why should I buy yours and not a pharmacy brand?","Differentiate: local, natural, made for Moroccan skin and climate.",["natural","moroccan","made"],"Our cream is natural and made for Moroccan women.","Pharmacy brands are chemical and generic. SilkRoot was made here, with natural ingredients, for our skin and our climate — and you talk to a real person, not a call center."],
+["Okay, I want to order one. How do I pay?","Cash on delivery, ask name, city, phone.",["pay","delivery","name","city"],"You pay when you receive it. Give me your name and city.","Perfect — you pay cash on delivery, nothing now. Just send me your name, city and phone number and we ship it today."]]},
+{id:"sellink",lang:"en",title:"Pitching Sellink",place:"Meeting a company owner",level:"B2",desc:"Explain your platform: salespeople sell for companies, commission only after a confirmed sale.",
+vocab:[["a salesperson","un commercial"],["commission","une commission"],["confirmed sale","une vente confirmée"],["to hire","recruter, embaucher"]],
+turns:[
+["So, what is Sellink exactly?","One sentence: connects companies with salespeople who sell for them.",["connects","companies","salespeople","sell"],"Sellink connects companies with salespeople who sell their products.","Sellink connects companies with independent salespeople. They sell your product, and you only pay when a sale is confirmed."],
+["How is that different from hiring my own sales team?","No salary, no fixed cost, pay on results.",["salary","cost","results"],"You pay no salary. You pay only for results.","Hiring means salaries, charges and risk before the first sale. With us there is no fixed cost — you pay on results only."],
+["And how do you make money?","Ten percent commission, only after a confirmed sale.",["commission","ten","percent","confirmed"],"We take ten percent commission after a confirmed sale.","We take a ten percent commission, and only after the sale is confirmed and tracked. If nobody sells, you pay nothing."],
+["How do I know the sales are real?","Tracking, contract, confirmed orders before commission.",["tracked","contract","confirmed"],"Every sale is tracked and confirmed before you pay.","Every order is tracked in the system and confirmed with the client before any commission exists. There is a clear contract from day one."],
+["What kind of products can your salespeople sell?","Cosmetics, services, local products — give examples.",["products","cosmetics","services"],"They sell cosmetics, services and local products.","Cosmetics, services, local brands — anything with a clear price and a real margin. We started with our own product, so we know the ground."],
+["I'm interested, but I want to start small.","Propose a test: one product, two weeks, no commitment.",["test","two","weeks","small"],"Start with a small test: one product, two weeks.","That is exactly how we work: one product, a two-week test, no long commitment. If the numbers speak, we scale together."],
+["Send me the details and we'll talk next week.","Confirm what you send and fix the follow-up day.",["send","details","tuesday"],"I will send the details today and call you Tuesday.","I'll send you the full details today, and I'll call you Tuesday at ten so we decide with real numbers in front of us."]]},
+{id:"interview",lang:"en",title:"Job interview — setter",place:"Video call",level:"B2",desc:"Remote setter interview: experience, French, availability, salary.",
+vocab:[["to qualify a lead","qualifier un prospect"],["follow-up","une relance"],["to book a call","réserver un appel"],["reliable","fiable"]],
+turns:[
+["Tell me about yourself in one minute.","Sales experience, Orange, cosmetics, now remote setter.",["sales","experience","orange","remote"],"I have sales experience at Orange and in cosmetics. Now I want remote work.","I worked in sales for over a year — Orange telecom and a cosmetics boutique — so talking to clients and handling objections is my daily ground. Now I'm moving to remote setting."],
+["What does a setter actually do, in your words?","Qualify leads, build trust, book calls for the closer.",["qualifies","leads","book","calls"],"A setter qualifies leads and books calls for the closer.","A setter qualifies the lead, builds enough trust in a few minutes, and books a serious call for the closer. Bad leads filtered out, good leads warmed up."],
+["How is your French on the phone?","Honest: B1 growing, clear, daily practice, strong with scripts.",["french","clear","practice","every"],"My French is clear and I practice every day.","My French is functional and clear on the phone, and I practice every day. With a good script and real calls, I improve fast — that is how I learned sales."],
+["A lead says: it's too expensive. What do you answer?","Don't argue price; ask what compared to, return to the problem.",["expensive","compared","problem"],"I ask: expensive compared to what? Then I return to his problem.","I never fight on price. I ask: expensive compared to what — staying stuck? Then I bring him back to the problem he wanted to solve."],
+["Are you available evenings and weekends?","Yes, remote setup, laptop, stable connection.",["available","evenings","laptop","connection"],"Yes, I am available evenings and weekends. I have a laptop.","Yes — evenings and weekends included. I have my own laptop, a quiet room and a stable connection."],
+["Why should we choose you and not someone with more experience?","Hunger, discipline, learns fast, shows up daily.",["learn","fast","discipline","every"],"I learn fast and I show up every day with discipline.","Experience matters, but hunger wins in setting. I learn fast, I take feedback without ego, and I show up every single day."],
+["What salary are you expecting?","Give a range, link it to results and commission.",["salary","commission","results"],"I expect a base salary plus commission on results.","I'm looking for a fair base plus commission on booked calls that show up — I want my pay tied to my results."]]},
+{id:"clientcall",lang:"en",title:"Confirmation call",place:"Phone · client",level:"B1",desc:"Confirm an order, handle hesitation, close cleanly.",
+vocab:[["to confirm","confirmer"],["delivery","la livraison"],["cash on delivery","paiement à la livraison"],["address","l'adresse"]],
+turns:[
+["Hello? Who is this?","Introduce yourself and the reason in one breath.",["calling","confirm","order"],"Hello, I am calling to confirm your order.","Hello, this is Naçr from the store — I'm calling to confirm the order you placed yesterday."],
+["Ah yes. How long will delivery take?","Two to three days, cash on delivery.",["days","delivery","cash"],"Delivery takes two or three days. You pay in cash.","Two to three days maximum, and you pay cash when the package is in your hands — nothing in advance."],
+["Actually, I'm not sure anymore. Maybe I should cancel.","Don't panic: ask what changed, one question.",["understand","what","changed"],"I understand. What changed since yesterday?","I understand — can I ask what changed since yesterday? Sometimes it's just one small doubt we can clear."],
+["It's the price. It's a bit high for me.","Break the price down: cost per use, quality, guarantee.",["price","quality","guarantee"],"The price is higher because the quality is better, and there is a guarantee.","I hear you. Per use it costs less than the cheap option, the quality lasts longer, and if it doesn't suit you, we take it back."],
+["Okay… and if it doesn't work for me?","Clear guarantee, no risk, exchange or refund.",["refund","exchange","risk"],"We refund or exchange it. There is no risk for you.","Then we exchange it or refund you — you carry no risk. The only risk is staying with the problem."],
+["Fine, let's do it. What do you need from me?","Name, address, confirm phone number.",["name","address","phone"],"I need your name, your address and your phone number.","Just your full name, your address, and I confirm this phone number for the delivery driver."],
+["Perfect. Thank you for calling.","Close warmly, repeat delivery window.",["thank","delivery","days"],"Thank you. Your delivery arrives in two or three days.","Thank you for your trust — your package arrives within three days, and I'll message you the morning it ships."]]},
+{id:"cafe",lang:"en",title:"Coffee and small talk",place:"Café · Casablanca",level:"A2–B1",desc:"Order, chat with the waiter, talk about your day.",
+vocab:[["a corner table","une table dans le coin"],["to take away","à emporter"],["the bill","l'addition"],["quiet","calme, tranquille"]],
+turns:[
+["Good morning! What can I get you?","Order a coffee, say how you like it.",["coffee","sugar","please"],"A black coffee with a little sugar, please.","A black coffee, just a little sugar — and a glass of water with it, please."],
+["For here or to take away?","Stay: you want to study a bit.",["here","study","table"],"For here. I want to study at a quiet table.","For here, please. I'll take the quiet table in the corner — I have some studying to do."],
+["You come here often. Are you a student?","Yes, business management at ISTA, second year.",["study","business","second","year"],"Yes, I study business management. I am in my second year.","Yes — business management at ISTA, second year. This café is my second classroom."],
+["Business! So you want your own company one day?","Yes, already building two small projects.",["plan","projects","building"],"Yes, I am already building two small projects.","That's the plan — I'm already building two small projects while I study. Better to start now than wait for permission."],
+["What do you do when you're not studying?","Gym, four times a week, and languages.",["gym","times","week","languages"],"I go to the gym four times a week and I learn languages.","Gym four times a week, and languages every day. Body and voice — both need training."],
+["The weather is perfect today, isn't it?","Agree, mention the ocean breeze in Casa.",["perfect","ocean","breeze"],"Yes, the ocean breeze makes it perfect.","Perfect — that ocean breeze is the best thing about Casablanca. It makes even studying feel lighter."],
+["Here's your coffee. Anything else?","Ask for the bill later, thank him.",["thank","bill","later"],"Thank you. I will ask for the bill later.","Thank you — that's all for now. I'll ask for the bill when I finish this chapter."]]},
+{id:"travel",lang:"en",title:"Travel — airport & hotel",place:"Airport · hotel desk",level:"B1",desc:"Check-in, a delayed flight, a hotel problem — handled calmly.",
+vocab:[["boarding pass","carte d'embarquement"],["delayed","retardé"],["a reservation","une réservation"],["luggage","les bagages"]],
+turns:[
+["Good evening. Your passport and booking reference, please.","Hand them over, say your destination.",["passport","flying","tonight"],"Here is my passport. I am flying to Madrid tonight.","Here you are — passport and reference. I'm on the Madrid flight tonight."],
+["I'm sorry, your flight is delayed by three hours.","Stay calm, ask about food voucher and new time.",["long","hours","voucher"],"Three hours? Do I get a food voucher?","Three hours is long, but okay. Is there a food voucher, and is the new departure time confirmed?"],
+["Yes, here's a voucher. Anything else?","Ask where to wait and about wifi.",["wait","gate","wifi"],"Where should I wait? Is there wifi near the gate?","Thank you. Which gate should I wait near, and is the wifi free there?"],
+["Welcome to the hotel! Do you have a reservation?","Yes, two nights, name spelling.",["reservation","two","nights","name"],"Yes, a reservation for two nights under my name.","Yes — two nights, booked under Hasba. H-A-S-B-A."],
+["Your room is on the fourth floor. Breakfast is from seven.","Ask about gym and late checkout.",["hotel","gym","checkout"],"Is there a gym? And can I check out late?","Perfect. Is there a gym in the hotel, and is a late checkout possible on the last day?"],
+["Excuse me, the shower in my room has no hot water.","Polite but firm: ask for a fix or a new room.",["hot","water","room","fix"],"There is no hot water. Can you fix it or change my room?","Sorry to bother you — my shower has no hot water. Could maintenance fix it tonight, or move me to another room?"],
+["Of course, we'll move you right away. Sorry about that.","Thank them, no drama.",["thank","appreciate","help"],"Thank you, I appreciate your help.","Thank you, I appreciate it. These things happen — what matters is how fast you fix them."]]},
+{id:"film",lang:"en",title:"Talking about a film",place:"With a friend",level:"B1",desc:"Give your opinion, defend it, recommend without spoiling.",
+vocab:[["the plot","l'intrigue"],["a twist","un rebondissement"],["overrated","surestimé"],["the ending","la fin"]],
+turns:[
+["Did you watch that new film everyone talks about?","Yes, last night, first reaction.",["watched","last","night"],"Yes, I watched it last night. It was strong.","I watched it last night — and honestly, it stayed in my head until morning."],
+["Really? I found it slow in the middle.","Defend: slow on purpose, builds tension.",["slow","tension","builds"],"It is slow because it builds tension slowly.","The middle is slow on purpose — it builds tension so the ending hits you twice as hard."],
+["What did you think of the main actor?","Praise one specific thing: silence, eyes, control.",["actor","silence","eyes"],"The actor was amazing. His silence said everything.","He barely speaks, and that's the power — his eyes carry scenes that other actors need pages of dialogue for."],
+["Without spoiling it — is the ending good?","Yes, unexpected but logical.",["ending","unexpected","logical"],"The ending is unexpected but logical. No spoilers.","Unexpected, but when it happens you realize every clue was in front of you. I won't say more."],
+["Some people say it's overrated.","Push back calmly with your own criteria.",["overrated","story","characters"],"It is not overrated. The story and characters are deep.","Overrated is an easy word. The story is simple, but the characters are deep — that is rare now."],
+["What kind of films do you usually like?","Films that make you think about yourself.",["think","myself","films"],"I like films that make me think about myself.","Films that make me think about myself after the credits. If I forget it in one hour, it failed."],
+["Okay, you convinced me. We watch it again Friday?","Accept, add a condition: phones away.",["friday","phones","deal"],"Friday, yes — but phones away during the film.","Friday, deal — but phones stay in pockets. This film deserves your full attention."]]},
+{id:"negotiate",lang:"en",title:"Negotiating a price",place:"Supplier meeting",level:"B2",desc:"Buy stock for SilkRoot without killing your margin.",
+vocab:[["bulk","en gros, en quantité"],["margin","la marge"],["a discount","une remise"],["per unit","par unité"]],
+turns:[
+["For five hundred units, our price is forty dirhams each.","Too high: explain your margin problem.",["price","high","margin"],"Forty is too high. My margin becomes too small.","Forty per unit kills my margin before I even pay for delivery and ads. I need a price I can actually grow with."],
+["Quality costs money, my friend. This is our best product.","Agree on quality, separate it from price.",["quality","agree","price"],"I agree about quality, but the price must work for both of us.","I chose you for the quality — we agree there. Now the price has to work for both sides, or there is no second order."],
+["What price were you hoping for?","Name your number with confidence: thirty-two.",["thirty","two","units"],"Thirty-two dirhams per unit for five hundred units.","Thirty-two per unit on five hundred, paid immediately. And this is only the first order if it sells."],
+["Thirty-two is impossible. Thirty-eight, final.","Don't jump: move slowly, ask something in return.",["thirty","five","delivery"],"Thirty-five, and you include delivery.","Thirty-five, and delivery is included. I move, you move — that is how long partnerships start."],
+["Thirty-six, and you pay half now, half on delivery.","Accept with a condition: delivery date fixed.",["accept","half","delivery","date"],"I accept: half now, half on delivery, with a fixed date.","Deal — half now, half on delivery. But the delivery date goes in writing: if it slips, the price drops."],
+["You negotiate hard for a young man.","Smile, explain: protecting the business, not ego.",["business","protect","future"],"I protect my business so we can work together in the future.","I'm not negotiating against you — I'm protecting the business so I can come back with bigger orders."],
+["Fine. We have a deal. When do you start?","Confirm order, timeline, next step.",["deal","start","monday"],"We have a deal. We start Monday.","We have a deal. I send the payment today, we start Monday, and in one month we review the numbers together."]]},
+{id:"debate",lang:"en",title:"Debate — social media",place:"Friendly argument",level:"B2",desc:"Defend a position with structure: claim, reason, example.",
+vocab:[["addicted","accro, dépendant"],["attention","l'attention"],["on the other hand","d'un autre côté"],["to waste time","perdre du temps"]],
+turns:[
+["Social media is destroying our generation. Agree?","Nuanced: tool, not destiny; how you use it decides.",["tool","depends","use"],"It is a tool. It depends how you use it.","It's a tool, not a destiny. The same phone can waste your life or build your business — it depends who is holding it."],
+["But people scroll for five hours a day!","Agree on the problem, blame design + no discipline.",["scroll","hours","discipline"],"People scroll for hours because they have no discipline.","True — the apps are designed to addict you. But five hours of scrolling is also a discipline problem, not only a technology problem."],
+["So you never waste time on your phone?","Honest: sometimes, but rules: no phone morning, gym, study.",["sometimes","rules","morning"],"Sometimes, but I have rules: no phone in the morning.","Of course I do sometimes. That's why I have rules — no phone the first hour, none at the gym, none while studying."],
+["What about fake lives people post online?","Compare with real life is the trap; use it as fuel or close it.",["comparing","real","life"],"Comparing your real life to fake posts is the trap.","The trap is comparing your real life to someone's edited highlights. Use it as fuel, or close the app — both are better than envy."],
+["Should governments limit social media for teenagers?","Middle position: education + age limits, not total ban.",["education","limit","ban"],"Education is better than a total ban.","A total ban will fail — teenagers find a way. Education plus real age limits works better than pretending the internet doesn't exist."],
+["You sound like you defend these companies.","Clarify: defend responsibility, not companies.",["defend","responsibility","companies"],"I defend responsibility, not the companies.","I don't defend the companies — they profit from addiction. I defend personal responsibility, because that's the only part you control."],
+["Okay, last word: keep it or delete it?","Keep with rules; your projects need it.",["keep","rules","projects"],"Keep it, with rules. My projects need it.","Keep it, with strict rules. My projects need an audience — I just refuse to become the product."]]}
+];
+</script>
+<script>
+SCENARIOS.push(
+{id:"tp",lang:"fr",title:"Présenter ton TP",place:"ISTA · devant la classe",level:"B1",desc:"Présenter SilkRoot et Sellink : produit, service, cible, prix.",
+vocab:[["une cible","le client visé"],["un produit","ce qu'on vend"],["une preuve","capture, résultat"],["en résumé","pour conclure"]],
+turns:[
+["Bonjour, présentez votre projet en une phrase.","Produit + service + équipe, une phrase claire.",["produit","service","projet"],"Notre projet a un produit, SilkRoot, et un service, Sellink.","Notre projet réunit un produit, SilkRoot, une crème dépilatoire naturelle, et un service, Sellink, qui connecte les commerciaux aux entreprises."],
+["Pourquoi avoir choisi ce produit ?","Marché réel, besoin réel, ingrédients naturels.",["besoin","naturel","clientes"],"Il y a un vrai besoin et le produit est naturel.","Parce que le besoin est réel et quotidien, et que les clientes cherchent une solution naturelle, sans douleur et rapide."],
+["Quelle est votre cible exactement ?","Femmes, 20-45 ans, peau sensible, achat en ligne.",["femmes","ans","peau"],"Notre cible : les femmes de vingt à quarante-cinq ans.","Notre cible, ce sont les femmes de vingt à quarante-cinq ans qui achètent en ligne et qui ont souvent la peau sensible."],
+["Quel est le prix, et comment avez-vous calculé ?","149 / 189 dirhams, marge, livraison, publicité.",["prix","dirhams","marge"],"Le prix est de cent quarante-neuf dirhams, avec notre marge.","Un tube coûte cent quarante-neuf dirhams, deux tubes cent quatre-vingt-neuf : le prix couvre le produit, la livraison, la publicité et notre marge."],
+["Et Sellink, ça sert à quoi concrètement ?","Commerciaux vendent pour les entreprises, commission après vente confirmée.",["commerciaux","entreprises","commission","vente"],"Les commerciaux vendent pour les entreprises. Commission après la vente confirmée.","Sellink connecte des commerciaux indépendants aux entreprises : ils vendent, et la commission de dix pour cent n'existe qu'après une vente confirmée."],
+["Quelles preuves avez-vous de votre travail ?","Site en ligne, page Facebook, captures d'écran.",["site","ligne","page","preuves"],"Nous avons un site en ligne et une page Facebook, avec des captures.","Nos preuves sont concrètes : un site en ligne, une page Facebook active, et des captures d'écran pour chaque étape du travail."],
+["En résumé, qu'avez-vous appris ?","Marketing digital réel : contenu, prix, client, pas seulement théorie.",["appris","client","reel"],"J'ai appris le marketing réel : le client, le prix, le contenu.","J'ai appris que le marketing digital n'est pas de la théorie : c'est un client réel, un prix réel, et du contenu qu'il faut produire chaque semaine."]]},
+{id:"setter-fr",lang:"fr",title:"Appel setter en français",place:"Téléphone · prospect",level:"B1",desc:"Qualifier un prospect et réserver un appel, en français propre.",
+vocab:[["un prospect","un client potentiel"],["qualifier","vérifier le besoin"],["réserver un appel","fixer un rendez-vous"],["relancer","rappeler, suivre"]],
+turns:[
+["Allô, oui ? C'est de la part de qui ?","Présente-toi : prénom, raison de l'appel, 20 secondes.",["appelle","informations","demande"],"Bonjour, je vous appelle suite à votre demande d'informations.","Bonjour, c'est Naçr, je vous appelle suite à votre demande d'informations d'hier — vous avez deux minutes ?"],
+["Deux minutes, allez-y. C'est quoi exactement ?","Explique le bénéfice, pas les détails techniques.",["aide","entreprises","vendre"],"On aide les entreprises à vendre plus, sans recruter.","On aide les entreprises à vendre plus sans recruter de commerciaux : vous payez seulement quand une vente est confirmée."],
+["Et ça coûte combien ?","Ne donne pas le prix tout de suite : d'abord le besoin.",["besoin","d abord","prix"],"D'abord je dois comprendre votre besoin, ensuite le prix.","Je vous donne le prix exact, promis — mais d'abord, dites-moi : aujourd'hui, comment vendez-vous vos produits ?"],
+["On vend surtout par Instagram, mais c'est irrégulier.","Reformule son problème, montre que tu comprends.",["irregulier","ventes","chaque","mois"],"Vos ventes sont irrégulières chaque mois, je comprends.","Donc le problème n'est pas le produit, c'est la régularité : un bon mois, puis plus rien. C'est exactement ce qu'on corrige."],
+["Vous pouvez m'envoyer les détails par message ?","Accepte, mais réserve l'appel avant de raccrocher.",["envoie","details","appel","demain"],"Je vous envoie les détails et on fait un appel demain.","Bien sûr, je vous envoie tout par message — et on bloque dix minutes demain pour en parler avec les chiffres devant nous."],
+["Demain je suis occupé. Jeudi, peut-être ?","Fixe une heure précise, pas un « peut-être ».",["jeudi","heure","dix"],"Jeudi à dix heures, ça vous va ?","Jeudi, parfait. Dix heures précises ? Je vous appelle, ça prend dix minutes maximum."],
+["D'accord, jeudi dix heures. Merci.","Confirme, répète, termine proprement.",["confirme","jeudi","dix","heures"],"Je confirme : jeudi à dix heures. Merci, bonne journée.","Parfait, je confirme notre appel jeudi à dix heures. Vous recevez les détails tout de suite. Bonne journée !"]]},
+{id:"entretien-fr",lang:"fr",title:"Entretien d'embauche",place:"Bureau · recruteur",level:"B1",desc:"Parcours, qualités, disponibilité — sans inventer, sans trembler.",
+vocab:[["un parcours","ton expérience"],["disponible","libre pour travailler"],["un point fort","une qualité"],["sérieux","fiable, discipliné"]],
+turns:[
+["Bonjour, présentez-vous brièvement.","Nom, formation ISTA, expérience vente Orange et cosmétique.",["formation","vente","experience"],"Je suis en formation gestion d'entreprise, avec une expérience en vente.","Je m'appelle Naçreddine, je suis en deuxième année de gestion d'entreprise à l'ISTA, et j'ai déjà travaillé en vente chez Orange et dans une boutique de cosmétiques."],
+["Pourquoi voulez-vous ce poste ?","Contact client, terrain, apprendre vite.",["client","contact","apprendre"],"J'aime le contact avec le client et j'apprends vite.","Parce que j'aime le contact direct avec le client, et ce poste me permet d'apprendre vite sur le terrain, pas seulement en théorie."],
+["Quel est votre principal point fort ?","Discipline et fiabilité, avec un exemple.",["discipline","present","chaque","jour"],"Mon point fort, c'est la discipline : je suis là chaque jour.","Mon point fort, c'est la discipline : quand je m'engage, je suis présent chaque jour, à l'heure, sans excuses."],
+["Et un point faible ?","Vrai mais maîtrisé : parfois trop direct, tu travailles dessus.",["direct","travaille","dessus"],"Je suis parfois trop direct, je travaille dessus.","Je suis parfois trop direct avec les gens. Je travaille dessus : écouter d'abord, répondre ensuite."],
+["Êtes-vous disponible le week-end et le soir ?","Oui, précise tes limites honnêtement (cours).",["disponible","soir","week","end"],"Oui, je suis disponible le soir et le week-end.","Oui, le soir et le week-end je suis disponible. En journée, j'ai mes cours, et je préfère être honnête là-dessus dès le début."],
+["Comment réagissez-vous face à un client difficile ?","Calme, écoute, solution — jamais l'ego.",["calme","ecoute","solution"],"Je reste calme, j'écoute, puis je propose une solution.","Je reste calme, j'écoute jusqu'au bout, puis je propose une solution concrète. Un client difficile veut surtout être entendu."],
+["Avez-vous une question pour nous ?","Pose une vraie question : formation, objectifs, équipe.",["formation","objectifs","premier"],"Oui : quelle formation proposez-vous au début ?","Oui : quelle formation proposez-vous au début, et quels sont les objectifs du premier mois ?"]]},
+{id:"plainte",lang:"fr",title:"Client qui se plaint",place:"Téléphone · après-vente",level:"B1",desc:"Désamorcer, comprendre, proposer — le SAV sans panique.",
+vocab:[["une réclamation","une plainte officielle"],["rembourser","rendre l'argent"],["échanger","remplacer le produit"],["désolé","excuse sincère"]],
+turns:[
+["Bonjour, je suis très mécontent de ma commande !","Excuse + question précise, pas de défense.",["desole","expliquez","probleme"],"Je suis désolé. Expliquez-moi le problème exactement.","Je suis vraiment désolé. Expliquez-moi exactement ce qui s'est passé, je vais m'en occuper personnellement."],
+["Le produit est arrivé en retard, et l'emballage était abîmé.","Reconnais les deux faits, sans discuter.",["retard","emballage","raison"],"Vous avez raison : retard et emballage abîmé, ce n'est pas normal.","Vous avez raison sur les deux points : le retard et l'emballage abîmé, ce n'est pas le service qu'on veut donner."],
+["Et en plus, personne ne répondait à mes messages !","Excuse claire, engagement de réponse rapide.",["messages","reponse","excuse"],"Excusez-nous pour les messages sans réponse.","Excusez-nous aussi pour les messages sans réponse — à partir de maintenant, vous avez mon numéro direct."],
+["Je veux être remboursé, tout simplement.","Propose échange ou remboursement, laisse le choix.",["remboursement","echange","choix"],"Vous avez le choix : remboursement ou échange immédiat.","C'est votre droit : remboursement complet, ou échange immédiat avec un produit neuf. Vous choisissez, je m'occupe du reste."],
+["Un échange, mais je ne veux pas attendre encore une semaine.","Délai court et précis : 48 heures.",["echange","quarante","huit","heures"],"L'échange arrive sous quarante-huit heures, promis.","L'échange part aujourd'hui et arrive sous quarante-huit heures maximum. Je vous envoie le suivi par message ce soir."],
+["D'accord. Et pour le dérangement ?","Petit geste commercial : livraison offerte.",["livraison","offerte","geste"],"La livraison est offerte, c'est notre geste pour le dérangement.","Pour le dérangement, la livraison de l'échange est offerte, et je glisse un petit cadeau dans le colis."],
+["Bon, merci. J'attends votre message ce soir.","Confirme l'engagement et remercie pour la patience.",["message","soir","patience"],"Vous recevez mon message ce soir. Merci pour votre patience.","Vous recevez mon message ce soir, sans faute. Merci pour votre patience — c'est comme ça qu'on garde un client."]]},
+{id:"projet-fr",lang:"fr",title:"Expliquer ton projet",place:"Discussion · investisseur curieux",level:"B1–B2",desc:"SilkRoot + Sellink, vision, chiffres, prochaine étape.",
+vocab:[["une vision","l'objectif à long terme"],["un chiffre d'affaires","les ventes totales"],["se développer","grandir"],["une étape","un pas du plan"]],
+turns:[
+["Alors, c'est quoi ton projet exactement ?","Deux activités : un produit et un service, une logique.",["produit","service","projet"],"Mon projet a un produit et un service qui se complètent.","Mon projet a deux activités qui se complètent : SilkRoot, un produit cosmétique naturel, et Sellink, un service qui aide les entreprises à vendre."],
+["Pourquoi les deux en même temps ?","Le produit prouve le service ; le service vend le produit.",["produit","prouve","service","vend"],"Le produit prouve le service, et le service vend le produit.","Parce que le produit prouve que le service fonctionne, et le service aide à vendre le produit. Chacun nourrit l'autre."],
+["Vous êtes combien dans l'équipe ?","Quatre : Naçr, Tarik, Soufian, Jamal — rôles simples.",["quatre","equipe","roles"],"Nous sommes quatre dans l'équipe, avec des rôles clairs.","Nous sommes quatre, avec des rôles clairs : produit, contenu, vente et suivi client. Petit, mais organisé."],
+["Comment gagnez-vous de l'argent ?","Vente directe + commission de 10 % après vente confirmée.",["vente","commission","dix","pour","cent"],"Par la vente du produit et une commission de dix pour cent.","Deux sources : la vente directe du produit, et une commission de dix pour cent sur les ventes confirmées via Sellink."],
+["C'est quoi la prochaine étape ?","Contenu régulier, premières ventes suivies, preuves.",["contenu","ventes","preuves"],"La prochaine étape : du contenu régulier et des ventes prouvées.","La prochaine étape est simple : du contenu régulier chaque semaine, des ventes suivies proprement, et des preuves qu'on peut montrer."],
+["Et dans deux ans, tu te vois où ?","Vision honnête : marque connue, service qui tourne, indépendance.",["marque","connue","independance"],"Dans deux ans : une marque connue et un service qui tourne.","Dans deux ans, je vois une marque connue au Maroc, un service qui tourne sans moi chaque jour, et une vraie indépendance financière."],
+["Qu'est-ce qui peut faire échouer le projet ?","Réponse mature : irrégularité, pas la concurrence.",["irregularite","discipline","chaque","semaine"],"L'irrégularité. La discipline chaque semaine fait la différence.","L'irrégularité. Pas la concurrence — le danger, c'est d'arrêter de produire et de vendre chaque semaine. La discipline décide."]]},
+{id:"ista-fr",lang:"fr",title:"Vie à l'ISTA",place:"Couloir · avec un prof",level:"B1",desc:"Demander un délai, expliquer une absence, parler de tes notes.",
+vocab:[["un délai","un temps supplémentaire"],["une absence","un jour manqué"],["rattraper","récupérer le retard"],["une note","un résultat d'examen"]],
+turns:[
+["Bonjour monsieur, vous vouliez me voir ?","Politesse + raison : demander un délai pour le travail.",["bonjour","delai","travail"],"Bonjour monsieur, je voudrais demander un délai pour le travail.","Bonjour monsieur, merci de me recevoir. Je voudrais vous demander un petit délai pour le travail à rendre."],
+["Pourquoi ce retard ?","Raison honnête et courte, sans roman.",["projet","semaine","groupe"],"Cette semaine, le projet de groupe m'a pris beaucoup de temps.","Cette semaine, notre projet de groupe a demandé beaucoup de travail, et je veux rendre quelque chose de propre, pas bâclé."],
+["Vous étiez absent jeudi aussi, non ?","Explique, montre que tu as rattrapé le cours.",["absent","rattrape","cours"],"Oui, j'étais absent, mais j'ai rattrapé le cours avec un camarade.","Oui, j'étais absent jeudi, mais j'ai déjà rattrapé le cours avec un camarade et refait les exercices."],
+["Vos notes sont correctes, mais vous pouvez mieux faire.","Accepte, dis ton plan concret.",["raison","reviser","chaque","chapitre"],"Je sais, je vais réviser chaque chapitre régulièrement.","Vous avez raison. Mon plan : réviser chaque chapitre la semaine même, au lieu de tout faire avant l'examen."],
+["Qu'est-ce qui vous motive dans cette formation ?","Entreprise réelle, projets, pas seulement le diplôme.",["entreprise","projets","diplome"],"Je veux créer mon entreprise, pas seulement avoir un diplôme.","Je veux construire de vraies entreprises. Le diplôme est important, mais ce qui me motive, ce sont les projets réels."],
+["D'accord pour le délai : lundi, pas un jour de plus.","Remercie, confirme l'engagement.",["merci","lundi","promis"],"Merci monsieur, lundi sans faute, promis.","Merci beaucoup, monsieur. Lundi, sans faute — vous aurez un travail propre et complet."],
+["Allez, au travail. Et parlez plus en classe !","Sourire, engagement : participer davantage.",["participer","classe","effort"],"Je vais faire l'effort de participer plus en classe.","Je vais faire cet effort, monsieur — participer plus, même quand je ne suis pas sûr à cent pour cent."]]}
+);
+
+/* ============ shadowing phrases ============ */
+var SHADOW={
+en:[
+["I don't wait for motivation, I follow the plan.","Je n'attends pas la motivation, je suis le plan."],
+["Small progress every day beats a perfect week once a year.","Un petit progrès chaque jour bat une semaine parfaite une fois par an."],
+["Could you say that again, a little more slowly please?","Vous pouvez répéter, un peu plus lentement ?"],
+["I used to be shy, but now I speak first and think later.","Avant j'étais timide, maintenant je parle d'abord."],
+["The price is fair because the quality lasts longer.","Le prix est juste car la qualité dure plus longtemps."],
+["I trained upper body yesterday, so today is legs.","J'ai entraîné le haut du corps hier, aujourd'hui les jambes."],
+["Let me check my schedule and I'll confirm tonight.","Je vérifie mon emploi du temps et je confirme ce soir."],
+["If you want different results, change what you do daily.","Si tu veux d'autres résultats, change ton quotidien."],
+["We deliver within three days, and you pay on delivery.","Livraison sous trois jours, paiement à la livraison."],
+["I'm not fluent yet, but I'm better than last month.","Je ne suis pas encore fluide, mais mieux que le mois dernier."]],
+fr:[
+["Je vous appelle suite à votre demande d'informations.","I call you following your request for information."],
+["D'abord, dites-moi comment vous vendez aujourd'hui.","First, tell me how you sell today."],
+["Je préfère être honnête dès le début.","I prefer to be honest from the start."],
+["Notre cible, ce sont les femmes qui achètent en ligne.","Our target is women who buy online."],
+["La commission n'existe qu'après une vente confirmée.","The commission exists only after a confirmed sale."],
+["Je vais réviser chaque chapitre la semaine même.","I will revise each chapter the same week."],
+["Vous avez le choix : remboursement ou échange immédiat.","You choose: refund or immediate exchange."],
+["La discipline décide, pas la motivation.","Discipline decides, not motivation."],
+["On bloque dix minutes demain pour en parler.","We block ten minutes tomorrow to talk about it."],
+["Merci pour votre patience, je m'en occupe personnellement.","Thank you for your patience, I handle it personally."]]};
+
+/* ============ vocabulary deck (seed) ============ */
+var VOCAB_SEED=[
+["reliable","fiable","He is reliable: he always shows up.","en"],
+["to afford","se permettre (financièrement)","I can't afford it this month.","en"],
+["a deadline","une date limite","The deadline is Monday morning.","en"],
+["to improve","s'améliorer","I improve a little every week.","en"],
+["actually","en fait, réellement","Actually, I disagree with you.","en"],
+["instead of","au lieu de","Train instead of scrolling.","en"],
+["to handle","gérer, s'occuper de","I can handle a difficult client.","en"],
+["available","disponible","Are you available this evening?","en"],
+["to follow up","relancer, suivre","Follow up with the lead tomorrow.","en"],
+["worth it","ça vaut le coup","The effort is worth it.","en"],
+["a habit","une habitude","Speaking daily is a habit now.","en"],
+["to achieve","atteindre, réussir","You can achieve more than you think.","en"],
+["confident","sûr de soi","Speak slowly and you sound confident.","en"],
+["a discount","une remise","We offer a discount for two tubes.","en"],
+["to waste","gaspiller","Don't waste your mornings.","en"],
+["smooth","doux, lisse","Smooth skin after five minutes.","en"],
+["to book","réserver","Book the call for Thursday.","en"],
+["regular","régulier","Regular work beats talent.","en"],
+["a goal","un objectif","My goal is clear this year.","en"],
+["to complain","se plaindre","The client called to complain.","en"],
+["un prospect","a potential client","Qualifier un prospect prend deux minutes.","fr"],
+["une cible","the target customer","Notre cible achète en ligne.","fr"],
+["rembourser","to refund","On peut vous rembourser immédiatement.","fr"],
+["un délai","extra time / a deadline","Je demande un délai jusqu'à lundi.","fr"],
+["rattraper","to catch up","J'ai rattrapé le cours manqué.","fr"],
+["une preuve","proof, evidence","Voici la preuve de notre travail.","fr"],
+["se développer","to grow, develop","Le projet se développe chaque mois.","fr"],
+["disponible","available","Je suis disponible le soir.","fr"],
+["un point fort","a strength","Mon point fort, c'est la discipline.","fr"],
+["en résumé","in summary","En résumé, le client décide.","fr"],
+["relancer","to follow up","Relancer un prospect sans le harceler.","fr"],
+["un emballage","packaging","L'emballage était abîmé.","fr"],
+["honnête","honest","Je préfère être honnête dès le début.","fr"],
+["une étape","a step, a stage","La prochaine étape est simple.","fr"],
+["irrégulier","irregular, inconsistent","Des ventes irrégulières chaque mois.","fr"]];
+
+/* ============ drills ============ */
+var DRILLS={
+past:{label:"Past tenses",items:[
+["Yesterday I ___ to the gym at six.",["go","went","gone","goes"],1,"Past simple for a finished time (yesterday): go → went."],
+["She ___ her homework before dinner last night.",["finish","finished","has finish","finishing"],1,"Finished action + last night = past simple: finished."],
+["We ___ already eaten when he arrived.",["have","had","has","having"],1,"Past perfect: had + past participle, for the earlier of two past actions."],
+["I ___ TV when you called me.",["watch","watched","was watching","am watching"],2,"Past continuous for an action in progress interrupted by a call."],
+["He ___ in Casablanca since 2020.",["lives","lived","has lived","live"],2,"Since + starting point → present perfect: has lived."],
+["They ___ the match last Friday.",["win","won","winned","wins"],1,"Win is irregular: win → won → won."],
+["While I ___ , my brother was cooking.",["study","was studying","studies","studied now"],1,"Two parallel past actions: was studying / was cooking."],
+["I have never ___ sushi.",["eat","ate","eaten","eating"],2,"Present perfect needs the participle: have eaten."],
+["She ___ me the truth two days ago.",["tells","told","telled","telling"],1,"Tell is irregular: tell → told → told. Ago = past simple."],
+["By 2027, I ___ my diploma.",["finish","will have finished","finished yesterday","finishing"],1,"Future perfect: will have finished, completed before a future point."]]},
+articles:{label:"Articles",items:[
+["I am ___ student at ISTA.",["a","an","the","—"],0,"Jobs and roles take a/an: I am a student."],
+["She works in ___ office in Casablanca.",["a","an","the","—"],1,"An before a vowel sound: an office."],
+["___ sun rises in the east.",["A","An","The","—"],2,"Unique things take the: the sun, the moon."],
+["I love ___ music, especially old songs.",["a","an","the","—"],3,"General ideas, uncountable: no article. I love music."],
+["He is ___ best player in the team.",["a","an","the","—"],2,"Superlatives always take the: the best."],
+["We had ___ amazing day at the beach.",["a","an","the","—"],1,"An before a vowel sound: an amazing day."],
+["She plays ___ guitar every evening.",["a","an","the","—"],2,"Instruments take the: play the guitar / the piano."],
+["I need ___ advice about my project.",["a","an","the","—"],3,"Advice is uncountable: no a/an. Say: some advice."],
+["___ information you gave me was useful.",["A","An","The","—"],2,"Specific information, already known: the information."],
+["He wants to become ___ engineer.",["a","an","the","—"],1,"An engineer — vowel sound + profession."]]},
+prep:{label:"Prepositions",items:[
+["I wake up ___ six every morning.",["in","on","at","by"],2,"Clock times take at: at six, at noon."],
+["The exam is ___ Monday.",["in","on","at","to"],1,"Days take on: on Monday, on Friday."],
+["She was born ___ 2003.",["in","on","at","from"],0,"Years and months take in: in 2003, in July."],
+["I am interested ___ marketing.",["on","in","at","for"],1,"Fixed pair: interested in."],
+["He is good ___ selling.",["in","on","at","with"],2,"Fixed pair: good at (+ -ing)."],
+["We arrived ___ the airport early.",["to","at","in","on"],1,"Arrive at a place (arrive in a city/country)."],
+["This cream is made ___ natural ingredients.",["from","of","with","by"],2,"Made with = ingredients/components used."],
+["I depend ___ my discipline, not motivation.",["in","on","at","of"],1,"Fixed pair: depend on."],
+["She apologized ___ the delay.",["for","of","about to","with"],0,"Apologize for something."],
+["The meeting is ___ two hours.",["in","on","at","to"],0,"In + duration = from now: in two hours."]]}
+};
+var VERBS=[
+["go","went","gone","aller"],["eat","ate","eaten","manger"],["see","saw","seen","voir"],
+["take","took","taken","prendre"],["come","came","come","venir"],["give","gave","given","donner"],
+["speak","spoke","spoken","parler"],["write","wrote","written","écrire"],["buy","bought","bought","acheter"],
+["think","thought","thought","penser"],["teach","taught","taught","enseigner"],["catch","caught","caught","attraper"],
+["bring","brought","brought","apporter"],["sell","sold","sold","vendre"],["tell","told","told","dire / raconter"],
+["feel","felt","felt","ressentir"],["leave","left","left","partir / laisser"],["meet","met","met","rencontrer"],
+["pay","paid","paid","payer"],["send","sent","sent","envoyer"],["build","built","built","construire"],
+["choose","chose","chosen","choisir"],["forget","forgot","forgotten","oublier"],["begin","began","begun","commencer"]];
+</script>
+<script>
+/* ============ navigation ============ */
+var VIEWS=["home","talk","minute","shadow","words","drills","stats","settings"];
+function goto(view){
+  VIEWS.forEach(function(v){$("view-"+v).classList.toggle("on",v===view);});
+  document.querySelectorAll(".navbtn").forEach(function(b){
+    b.classList.toggle("on",b.dataset.view===view||(view==="stats"&&b.dataset.view==="home")||(view==="settings"&&b.dataset.view==="home"));
+  });
+  window.scrollTo({top:0});
+  if(view==="home")renderHome();
+  if(view==="talk")renderScenarioList();
+  if(view==="words")renderWords();
+  if(view==="minute"){renderMinute();renderMinuteHistory();}
+  if(view==="stats")renderStats();
+  if(view==="settings")renderSettings();
+}
+document.querySelectorAll(".navbtn").forEach(function(b){b.addEventListener("click",function(){goto(b.dataset.view);});});
+document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener("click",function(){goto(b.dataset.goto);});});
+$("statsBtn").addEventListener("click",function(){goto("stats");});
+$("settingsBtn").addEventListener("click",function(){goto("settings");});
+function renderStreak(){$("streakNum").textContent=S.streak;}
+
+/* ============ today's session ============ */
+function todayPlan(){
+  var seed=daySeed();
+  var pool=SCENARIOS.filter(function(s){return s.lang===S.settings.lang;});
+  var sc=pool[seed%pool.length];
+  var cats=["past","articles","prep"];
+  return {scenario:sc,drill:cats[seed%3],shadowLang:S.settings.lang};
+}
+function stepsToday(){var t=todayStr();if(!S.todaySteps[t])S.todaySteps[t]={};return S.todaySteps[t];}
+function markStep(key){
+  var st=stepsToday();
+  if(st[key])return;
+  st[key]=true;
+  if(st.scenario&&st.shadow&&st.words&&st.drill&&st.minute&&!st.counted){
+    st.counted=true;S.sessions++;S.minutes+=10;
+  }
+  save();
+}
+var timerLeft=600,timerInt=null;
+$("timerBtn").addEventListener("click",function(){
+  if(timerInt){clearInterval(timerInt);timerInt=null;$("timerBtn").textContent="Resume";return;}
+  if(timerLeft<=0)timerLeft=600;
+  $("timerBtn").textContent="Pause";
+  timerInt=setInterval(function(){
+    timerLeft--;
+    var m=Math.floor(timerLeft/60),s=timerLeft%60;
+    $("timer").textContent=m+":"+String(s).padStart(2,"0");
+    if(timerLeft<=0){clearInterval(timerInt);timerInt=null;$("timerBtn").textContent="Restart";speak("Time. Session complete. Well done.","en");}
+  },1000);
+});
+function renderHome(){
+  renderStreak();
+  var d=new Date();
+  $("todayDate").textContent=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+  var plan=todayPlan(),st=stepsToday();
+  var doneCount=["scenario","shadow","words","drill","minute"].filter(function(k){return st[k];}).length;
+  $("sessionSub").textContent=doneCount===5?"Done for today. Streak protected.":doneCount+" of 5 steps done · about 11 minutes";
+  var steps=[
+    {key:"scenario",t:"Talk: "+plan.scenario.title,s:plan.scenario.place+" · "+plan.scenario.turns.length+" exchanges, out loud",go:function(){goto("talk");startScenario(plan.scenario.id);}},
+    {key:"shadow",t:"Shadow 3 phrases",s:"Listen and copy the rhythm, "+(plan.shadowLang==="fr"?"en français":"in English"),go:function(){shadowLang=plan.shadowLang;syncShadowChips();goto("shadow");renderShadow();}},
+    {key:"words",t:"Review your words",s:dueWords().length+" cards due now",go:function(){goto("words");}},
+    {key:"drill",t:"Drill: "+DRILLS[plan.drill].label,s:"10 questions, corrected instantly",go:function(){drillCat=plan.drill;syncDrillChips();goto("drills");startDrill();}},
+    {key:"minute",t:"1 Minute — topic of the day",s:dailyPrompt()[2],go:function(){mPrompt=dailyPrompt();goto("minute");}}
+  ];
+  $("todaySteps").innerHTML="";
+  steps.forEach(function(step,i){
+    var b=document.createElement("button");b.className="step"+(st[step.key]?" done":"");
+    b.innerHTML='<span class="n">'+(st[step.key]?"✓":(i+1))+'</span><span><b>'+esc(step.t)+'</b><span>'+esc(step.s)+'</span></span><span class="go">'+(st[step.key]?"Redo":"Start")+' →</span>';
+    b.addEventListener("click",step.go);
+    $("todaySteps").appendChild(b);
+  });
+  var doneSc=Object.keys(S.completed).length;
+  $("homeStats").innerHTML=
+    statBox(S.streak,"day streak")+statBox(S.sessions,"sessions done")+
+    statBox(doneSc+" / 18","scenarios finished")+statBox(S.wordsReviewed,"words reviewed");
+  var pref=SCENARIOS.filter(function(s){return s.lang===S.settings.lang;}).slice(0,4);
+  $("homeScenarios").innerHTML="";
+  pref.forEach(function(sc){$("homeScenarios").appendChild(scenarioCard(sc));});
+  $("homeDrills").innerHTML="";
+  Object.keys(DRILLS).forEach(function(cat){
+    var b=document.createElement("button");b.className="card";
+    b.innerHTML='<span class="tag">Drill · 10 questions</span><h3>'+DRILLS[cat].label+'</h3><p>'+drillBlurb(cat)+'</p><div class="meta"><span>Corrected instantly</span></div>';
+    b.addEventListener("click",function(){drillCat=cat;syncDrillChips();goto("drills");startDrill();});
+    $("homeDrills").appendChild(b);
+  });
+}
+function statBox(v,l){return '<div class="stat"><b>'+esc(v)+'</b><span>'+esc(l)+'</span></div>';}
+function drillBlurb(cat){return {past:"Went, was watching, has lived — put time in its place.",articles:"A, an, the, or nothing. The small words that betray you.",prep:"At six, on Monday, interested in — fixed pairs."}[cat];}
+function scenarioCard(sc){
+  var done=S.completed[sc.id];
+  var b=document.createElement("button");b.className="card";
+  b.innerHTML='<span class="tag '+(sc.lang==="fr"?"fr":"")+'">'+(sc.lang==="fr"?"Français":"English")+' · '+esc(sc.level)+'</span>'+
+    (done?' <span class="tag done">Done · '+done.score+'%</span>':"")+
+    '<h3>'+esc(sc.title)+'</h3><p>'+esc(sc.desc)+'</p>'+
+    '<div class="meta"><span>'+esc(sc.place)+'</span><span>'+sc.turns.length+' exchanges</span></div>';
+  b.addEventListener("click",function(){goto("talk");startScenario(sc.id);});
+  return b;
+}
+
+/* ============ scenario list ============ */
+var talkLang="all";
+$("langChips").addEventListener("click",function(e){
+  var b=e.target.closest("[data-lang]");if(!b)return;
+  talkLang=b.dataset.lang;
+  document.querySelectorAll("#langChips .chip").forEach(function(c){c.classList.toggle("on",c===b);});
+  renderScenarioList();
+});
+function renderScenarioList(){
+  $("talkList").hidden=false;$("conv").hidden=true;
+  var g=$("scenarioGrid");g.innerHTML="";
+  SCENARIOS.filter(function(s){return talkLang==="all"||s.lang===talkLang;})
+    .forEach(function(sc){g.appendChild(scenarioCard(sc));});
+}
+
+/* ============ conversation engine ============ */
+var conv=null;
+$("convBack").addEventListener("click",function(){stopListen();if(window.speechSynthesis)speechSynthesis.cancel();conv=null;renderScenarioList();});
+function startScenario(id){
+  var sc=SCENARIOS.filter(function(s){return s.id===id;})[0];if(!sc)return;
+  conv={sc:sc,idx:0,scores:[]};
+  $("talkList").hidden=true;$("conv").hidden=false;
+  $("convTitle").textContent=sc.title;
+  $("convSub").textContent=sc.place+" · "+(sc.lang==="fr"?"Français":"English")+" · "+sc.level;
+  $("chat").innerHTML="";$("convEnd").innerHTML="";
+  window.scrollTo({top:0});
+  nextTurn();
+}
+function bubble(who,text,cls){
+  var d=document.createElement("div");d.className="bubble "+cls;
+  d.innerHTML='<div class="who">'+esc(who)+'</div>'+esc(text);
+  $("chat").appendChild(d);return d;
+}
+function listenBtn(text,lang,label){
+  var b=document.createElement("button");b.className="listen";
+  b.innerHTML=PLAY_SVG+esc(label||"Listen");
+  b.addEventListener("click",function(){speak(text,lang);});
+  return b;
+}
+function nextTurn(){
+  var sc=conv.sc,turn=sc.turns[conv.idx];
+  $("convProg").style.width=Math.round(conv.idx/sc.turns.length*100)+"%";
+  var b=bubble(sc.lang==="fr"?"L'autre personne":"The other person",turn[0],"partner");
+  b.appendChild(document.createElement("br"));
+  b.appendChild(listenBtn(turn[0],sc.lang,"Listen"));
+  if(S.settings.autoplay)setTimeout(function(){speak(turn[0],sc.lang);},350);
+  renderAnswer(turn);
+  b.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function renderAnswer(turn){
+  var sc=conv.sc;
+  var box=$("convEnd");
+  box.innerHTML=
+   '<div class="hint" style="margin-top:14px"><b>Your turn.</b> '+esc(turn[1])+'</div>'+
+   '<div class="answer"><div class="microw">'+
+   '<button class="mic" id="micBtn" aria-label="Speak your answer">'+MIC_SVG+'</button>'+
+   '<div class="lbl"><b id="micLbl">'+(SR?"Tap and speak":"Microphone not available here")+'</b>'+
+   '<span>'+(SR?"Speak in "+(sc.lang==="fr"?"French":"English")+". Tap again to stop.":"Type your answer below — it works exactly the same.")+'</span></div></div>'+
+   '<div class="transcript" id="transcript" aria-live="polite"></div>'+
+   '<textarea id="typeBox" placeholder="…or type your answer here" '+(SR?"hidden":"")+'>'+'</textarea>'+
+   '<div class="rowbtns"><button class="btn" id="checkBtn">Check my answer</button>'+
+   (SR?'<button class="linkbtn" id="typeToggle">Type instead</button>':"")+
+   '<button class="linkbtn" id="skipBtn">I\'m stuck — show me</button></div>'+
+   '<div id="feedback"></div></div>';
+  var spoken="";
+  var micBtn=$("micBtn");
+  micBtn.addEventListener("click",function(){
+    if(activeRec){stopListen();return;}
+    if(!SR){$("typeBox").hidden=false;$("typeBox").focus();return;}
+    if(window.speechSynthesis)speechSynthesis.cancel();
+    micBtn.classList.add("rec");$("micLbl").textContent="Listening… speak now";
+    listen(sc.lang,
+      function(text){spoken=text;$("transcript").textContent=text;},
+      function(finalText){micBtn.classList.remove("rec");$("micLbl").textContent="Tap and speak again";if(finalText)spoken=finalText;},
+      function(err){
+        micBtn.classList.remove("rec");
+        $("micLbl").textContent="Microphone blocked — type instead";
+        $("typeBox").hidden=false;
+        if(err==="not-allowed"||err==="service-not-allowed")$("transcript").textContent="The browser blocked the microphone. Typing works the same.";
+      });
+  });
+  if($("typeToggle"))$("typeToggle").addEventListener("click",function(){
+    var t=$("typeBox");t.hidden=!t.hidden;if(!t.hidden)t.focus();
+  });
+  $("skipBtn").addEventListener("click",function(){showFeedback(turn,"",true);});
+  $("checkBtn").addEventListener("click",function(){
+    var typed=$("typeBox").hidden?"":$("typeBox").value.trim();
+    var answer=typed||spoken;
+    if(!answer||answer.indexOf("browser blocked")>-1){
+      $("transcript").textContent="Say or type something first — even a short sentence counts.";
+      return;
+    }
+    stopListen();
+    bubble("You",answer,"me");
+    showFeedback(turn,answer,false);
+  });
+}
+function showFeedback(turn,answer,skipped){
+  var sc=conv.sc;
+  var hay=" "+norm(answer)+" ";
+  var hits=[],miss=[];
+  turn[2].forEach(function(kw){
+    var k=norm(kw);
+    (hay.indexOf(" "+k+" ")>-1||hay.indexOf(" "+k+"s ")>-1?hits:miss).push(kw);
+  });
+  var score=skipped?0:Math.round(hits.length/turn[2].length*100);
+  conv.scores.push(score);
+  var verdict=skipped?"No shame — read the strong version out loud twice.":
+    score===100?"All key words landed. That answer works in real life.":
+    score>=60?"Understood — now steal the missing words for next time.":
+    score>0?"A start. The key words below are what the other person listens for.":
+    "The key words didn't land. Read the model out loud, then continue.";
+  var fb=$("feedback");
+  fb.innerHTML='<div class="feedback"><div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap">'+
+    '<span class="score" style="color:'+(score>=60?"var(--lime)":score>0?"var(--amber)":"var(--rose)")+'">'+score+'%</span>'+
+    '<span style="color:var(--mut)">key words · '+esc(verdict)+'</span></div>'+
+    '<div class="kw">'+hits.map(function(k){return '<span class="hit">✓ '+esc(k)+'</span>';}).join("")+
+    miss.map(function(k){return '<span class="miss">✗ '+esc(k)+'</span>';}).join("")+'</div>'+
+    '<div class="model"><div class="who">Simple model — safe</div>'+esc(turn[3])+'<br></div>'+
+    '<div class="model strong"><div class="who">Strong version — steal this</div>'+esc(turn[4])+'<br></div>'+
+    '<div class="rowbtns"><button class="btn" id="nextBtn">'+(conv.idx+1>=sc.turns.length?"Finish scenario":"Next exchange →")+'</button></div></div>';
+  var models=fb.querySelectorAll(".model");
+  models[0].appendChild(listenBtn(turn[3],sc.lang,"Listen"));
+  models[1].appendChild(listenBtn(turn[4],sc.lang,"Listen"));
+  $("checkBtn").disabled=true;$("skipBtn").disabled=true;$("micBtn").disabled=true;
+  $("nextBtn").addEventListener("click",function(){
+    conv.idx++;
+    if(conv.idx>=sc.turns.length)finishScenario();
+    else nextTurn();
+  });
+  fb.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function finishScenario(){
+  var sc=conv.sc;
+  $("convProg").style.width="100%";
+  var avg=Math.round(conv.scores.reduce(function(a,b){return a+b;},0)/conv.scores.length);
+  var prev=S.completed[sc.id];
+  S.completed[sc.id]={score:prev?Math.max(prev.score,avg):avg,date:todayStr()};
+  bumpActivity();
+  if(todayPlan().scenario.id===sc.id)markStep("scenario");
+  save();
+  var box=$("convEnd");
+  box.innerHTML='<div class="answer" style="margin-top:18px"><div class="eyebrow">Scenario finished</div>'+
+   '<div class="score" style="font-size:44px;margin:8px 0">'+avg+'%</div>'+
+   '<p style="color:var(--mut);margin:0">'+(avg>=75?"Strong. You could hold this conversation for real.":avg>=50?"Solid base. Replay it in a few days and watch the score climb.":"First pass done — that is the hardest one. The words below are your homework.")+'</p>'+
+   '<h3 class="disp" style="margin:20px 0 4px;font-size:17px">Words from this scenario</h3>'+
+   '<div class="vocab">'+sc.vocab.map(function(v){return '<div><b>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span></div>';}).join("")+'</div>'+
+   '<div class="rowbtns"><button class="btn" id="addVocab">Add words to my deck</button>'+
+   '<button class="btn ghost" id="againBtn">Replay</button>'+
+   '<button class="btn ghost" id="listBtn">All scenarios</button></div>'+
+   '<p id="addMsg" style="color:var(--teal);font-weight:600"></p></div>';
+  $("addVocab").addEventListener("click",function(){
+    S.extraWords=S.extraWords||[];
+    var added=0;
+    sc.vocab.forEach(function(v){
+      var exists=allWords().some(function(w){return norm(w[0])===norm(v[0]);});
+      if(!exists){S.extraWords.push([v[0],v[1],"From: "+sc.title,sc.lang]);added++;}
+    });
+    save();
+    $("addMsg").textContent=added?added+" new word(s) added — they will appear in Words.":"Already in your deck.";
+    $("addVocab").disabled=true;
+  });
+  $("againBtn").addEventListener("click",function(){startScenario(sc.id);});
+  $("listBtn").addEventListener("click",function(){conv=null;renderScenarioList();});
+  box.scrollIntoView({behavior:"smooth"});
+}
+</script>
+<script>
+/* ============ shadowing ============ */
+var shadowLang="en",shadowIdx=0,shadowDone=0;
+function syncShadowChips(){document.querySelectorAll("#shadowChips .chip").forEach(function(c){c.classList.toggle("on",c.dataset.lang===shadowLang);});}
+$("shadowChips").addEventListener("click",function(e){
+  var b=e.target.closest("[data-lang]");if(!b)return;
+  shadowLang=b.dataset.lang;shadowIdx=0;syncShadowChips();renderShadow();
+});
+function renderShadow(){
+  var list=SHADOW[shadowLang],item=list[shadowIdx%list.length];
+  var box=$("shadowBox");
+  box.innerHTML='<div class="card" style="margin-top:6px"><span class="tag '+(shadowLang==="fr"?"fr":"")+'">'+(shadowLang==="fr"?"Français":"English")+' · '+(shadowIdx%list.length+1)+' / '+list.length+'</span>'+
+   '<div class="phrase" id="shadowPhrase">'+esc(item[0])+'</div>'+
+   '<div class="meaning">'+esc(item[1])+'</div>'+
+   '<div class="rowbtns"><button class="btn" id="shadowListen">'+PLAY_SVG+' Listen</button>'+
+   '<button class="btn ghost" id="shadowSlow">Slow</button></div>'+
+   '<div class="answer" style="margin-top:16px"><div class="microw">'+
+   '<button class="mic" id="shadowMic" aria-label="Repeat the phrase">'+MIC_SVG+'</button>'+
+   '<div class="lbl"><b id="shadowLbl">'+(SR?"Now repeat it — same rhythm":"Microphone unavailable — type it from memory")+'</b>'+
+   '<span>Don\'t read word by word. Copy the music.</span></div></div>'+
+   '<div class="transcript" id="shadowTranscript"></div>'+
+   '<textarea id="shadowType" placeholder="…or type what you said" '+(SR?"hidden":"")+'>'+'</textarea>'+
+   '<div class="rowbtns"><button class="btn" id="shadowCheck">Compare</button>'+
+   (SR?'<button class="linkbtn" id="shadowTypeToggle">Type instead</button>':"")+
+   '<button class="btn ghost" id="shadowNext">Next phrase →</button></div>'+
+   '<div id="shadowResult"></div></div></div>';
+  var spoken="";
+  $("shadowListen").addEventListener("click",function(){speak(item[0],shadowLang);});
+  $("shadowSlow").addEventListener("click",function(){
+    var old=S.settings.rate;S.settings.rate=Math.max(0.55,old-0.3);speak(item[0],shadowLang);S.settings.rate=old;
+  });
+  $("shadowNext").addEventListener("click",function(){stopListen();shadowIdx++;renderShadow();});
+  if($("shadowTypeToggle"))$("shadowTypeToggle").addEventListener("click",function(){var t=$("shadowType");t.hidden=!t.hidden;if(!t.hidden)t.focus();});
+  $("shadowMic").addEventListener("click",function(){
+    if(activeRec){stopListen();return;}
+    if(!SR){$("shadowType").hidden=false;$("shadowType").focus();return;}
+    if(window.speechSynthesis)speechSynthesis.cancel();
+    this.classList.add("rec");$("shadowLbl").textContent="Listening… repeat now";
+    var btn=this;
+    listen(shadowLang,
+      function(text){spoken=text;$("shadowTranscript").textContent=text;},
+      function(f){btn.classList.remove("rec");$("shadowLbl").textContent="Again, or compare";if(f)spoken=f;},
+      function(){btn.classList.remove("rec");$("shadowLbl").textContent="Microphone blocked — type instead";$("shadowType").hidden=false;});
+  });
+  $("shadowCheck").addEventListener("click",function(){
+    var typed=$("shadowType").hidden?"":$("shadowType").value.trim();
+    var answer=typed||spoken;
+    if(!answer){$("shadowTranscript").textContent="Repeat the phrase first — out loud.";return;}
+    stopListen();
+    var target=item[0].split(/\s+/),said=norm(answer).split(" ");
+    var pos=0,html="",ok=0;
+    target.forEach(function(w){
+      var nw=norm(w),found=-1;
+      for(var i=pos;i<said.length;i++){if(said[i]===nw){found=i;break;}}
+      if(found>-1){pos=found+1;ok++;html+='<span class="w ok">'+esc(w)+'</span> ';}
+      else html+='<span class="w no">'+esc(w)+'</span> ';
+    });
+    var score=Math.round(ok/target.length*100);
+    $("shadowPhrase").innerHTML=html;
+    $("shadowResult").innerHTML='<div class="feedback"><span class="score" style="color:'+(score>=80?"var(--lime)":score>=50?"var(--amber)":"var(--rose)")+'">'+score+'%</span> '+
+     '<span style="color:var(--mut)">of the words landed in order. '+(score>=80?"That rhythm is yours now. Next phrase.":"Listen once more, then repeat immediately — shadow, don't read.")+'</span></div>';
+    shadowDone++;
+    if(shadowDone>=3){markStep("shadow");bumpActivity();}
+    save();
+  });
+}
+
+/* ============ vocabulary SRS ============ */
+function allWords(){return VOCAB_SEED.concat(S.extraWords||[]);}
+function srsOf(word){return S.srs[norm(word)]||null;}
+function dueWords(){
+  var now=Date.now();
+  return allWords().filter(function(w){var s=srsOf(w[0]);return !s||s.due<=now;});
+}
+var flashQueue=[],flashFlipped=false,reviewedSession=0,wordsGoal=5;
+function renderWords(){
+  var due=dueWords();
+  $("wordsSub").textContent=due.length?due.length+" card(s) due. Say the meaning out loud before you flip.":"Nothing due right now — your memory is doing its job.";
+  flashQueue=shuffle(due);flashFlipped=false;reviewedSession=0;wordsGoal=Math.min(5,due.length);if(!due.length)markStep("words");
+  renderFlash();
+  var deck=allWords();
+  $("deckSub").textContent=deck.length+" words in your deck · intervals grow each time you remember.";
+  $("deckList").innerHTML=deck.map(function(w){
+    var s=srsOf(w[0]);
+    var when=!s?"new":s.due<=Date.now()?"due now":"in "+Math.max(1,Math.round((s.due-Date.now())/86400000))+"d";
+    return '<div><b>'+esc(w[0])+'</b><span>'+esc(w[1])+' · '+when+'</span></div>';
+  }).join("");
+}
+function renderFlash(){
+  var box=$("flashBox");
+  if(!flashQueue.length){
+    box.innerHTML='<div class="empty card"><b>Deck clear for now</b>'+(reviewedSession?"You reviewed "+reviewedSession+" card(s). Come back when they are due — that spacing is the trick.":"Finish a scenario and add its words, or come back tomorrow.")+'</div>';
+    return;
+  }
+  var w=flashQueue[0];
+  box.innerHTML='<p style="color:var(--mut);font-size:13.5px;margin:0 0 10px">'+flashQueue.length+' card(s) left · '+(w[3]==="fr"?"Français":"English")+'</p>'+
+   '<button class="flash" id="flashCard" aria-label="Flip card">'+
+   '<span class="word">'+esc(w[0])+'</span>'+
+   (flashFlipped?'<span class="mean">'+esc(w[1])+'</span><span class="ex">“'+esc(w[2])+'”</span>'
+                :'<span class="ex">Say the meaning out loud…</span><span class="tap">Tap to flip</span>')+
+   '</button>'+
+   '<div class="rowbtns"><button class="btn ghost small" id="flashListen">'+PLAY_SVG+' Hear it</button></div>'+
+   (flashFlipped?'<div class="grades">'+
+     '<button class="grade g1" data-g="0">Again<small>10 min</small></button>'+
+     '<button class="grade" data-g="1">Hard<small>1 day</small></button>'+
+     '<button class="grade" data-g="2">Good<small>grows</small></button>'+
+     '<button class="grade g4" data-g="3">Easy<small>long jump</small></button></div>':"");
+  $("flashCard").addEventListener("click",function(){flashFlipped=!flashFlipped;renderFlash();});
+  $("flashListen").addEventListener("click",function(){speak(w[0]+". "+w[2],w[3]);});
+  box.querySelectorAll(".grade").forEach(function(b){
+    b.addEventListener("click",function(){gradeCard(w,+b.dataset.g);});
+  });
+}
+function gradeCard(w,g){
+  var key=norm(w[0]),s=S.srs[key]||{interval:1,ease:2.3,due:0};
+  var now=Date.now();
+  if(g===0){s.interval=0.01;s.due=now+10*60000;s.ease=Math.max(1.4,s.ease-0.2);}
+  else if(g===1){s.interval=1;s.due=now+86400000;s.ease=Math.max(1.5,s.ease-0.1);}
+  else if(g===2){s.interval=Math.max(2,Math.round(s.interval*s.ease));s.due=now+s.interval*86400000;}
+  else{s.interval=Math.max(4,Math.round(s.interval*s.ease*1.4));s.due=now+s.interval*86400000;s.ease=Math.min(2.9,s.ease+0.1);}
+  S.srs[key]=s;S.wordsReviewed++;reviewedSession++;
+  if(wordsGoal&&reviewedSession>=wordsGoal)markStep("words");
+  if(wordsGoal&&reviewedSession===wordsGoal)bumpActivity();
+  save();
+  flashQueue.shift();flashFlipped=false;
+  renderFlash();
+  $("wordsSub").textContent=dueWords().length+" card(s) due. Say the meaning out loud before you flip.";
+}
+
+/* ============ drills + irregular verbs ============ */
+var drillCat="past",drillQueue=[],drillIdx=0,drillScore=0,drillAnswered=false;
+function syncDrillChips(){document.querySelectorAll("#drillChips .chip").forEach(function(c){c.classList.toggle("on",c.dataset.cat===drillCat);});}
+$("drillChips").addEventListener("click",function(e){
+  var b=e.target.closest("[data-cat]");if(!b)return;
+  drillCat=b.dataset.cat;syncDrillChips();startDrill();
+});
+function startDrill(){
+  drillIdx=0;drillScore=0;drillAnswered=false;
+  drillQueue=(drillCat==="verbs")?shuffle(VERBS).slice(0,10):shuffle(DRILLS[drillCat].items);
+  renderDrill();
+}
+function renderDrill(){
+  var box=$("drillBox");
+  if(drillIdx>=drillQueue.length){
+    var total=drillQueue.length;
+    box.innerHTML='<div class="empty card" style="margin-top:16px"><b>'+drillScore+' / '+total+'</b>'+
+     (drillScore>=8?"Clean. These forms are becoming automatic.":drillScore>=5?"Good base — replay and aim for 9.":"Hard set. Read each correction out loud next round.")+
+     '<div class="rowbtns" style="justify-content:center"><button class="btn" id="drillAgain">Again</button></div></div>'+
+     (drillCat==="verbs"?verbTable():"");
+    $("drillAgain").addEventListener("click",startDrill);
+    markStep("drill");bumpActivity();save();
+    return;
+  }
+  drillAnswered=false;
+  var head='<p style="color:var(--mut);font-size:13.5px;margin:14px 0 10px">Question '+(drillIdx+1)+' / '+drillQueue.length+' · score '+drillScore+'</p>';
+  if(drillCat==="verbs"){
+    var v=drillQueue[drillIdx];
+    box.innerHTML=head+'<div class="card"><span class="tag">Irregular verb</span>'+
+     '<div class="qtext" style="margin-top:10px">'+esc(v[0])+' <span style="color:var(--mut);font-size:16px">('+esc(v[3])+')</span></div>'+
+     '<div class="verbgrid" style="margin-top:16px">'+
+     '<label style="color:var(--mut);font-size:13.5px">Past simple<input type="text" id="vPast" autocomplete="off" placeholder="went…"></label>'+
+     '<label style="color:var(--mut);font-size:13.5px">Past participle<input type="text" id="vPart" autocomplete="off" placeholder="gone…"></label></div>'+
+     '<div class="rowbtns"><button class="btn" id="vCheck">Check</button></div><div id="vResult"></div></div>'+verbTable();
+    $("vCheck").addEventListener("click",function(){
+      if(drillAnswered)return;drillAnswered=true;
+      var p=norm($("vPast").value),pp=norm($("vPart").value);
+      var okP=p===norm(v[1]),okPP=pp===norm(v[2]);
+      var pts=(okP?0.5:0)+(okPP?0.5:0);drillScore+=pts;
+      S.drillTotal++;if(pts===1)S.drillRight++;save();
+      $("vResult").innerHTML='<div class="why"><b>'+esc(v[0])+' → '+esc(v[1])+' → '+esc(v[2])+'</b> '+
+       (pts===1?"Perfect. Say the three forms out loud.":(okP?"Past is right. ":"Past: "+esc(v[1])+". ")+(okPP?"Participle right.":"Participle: "+esc(v[2])+"."))+
+       '<div class="rowbtns"><button class="btn small" id="vNext">Next →</button></div></div>';
+      speak(v[0]+", "+v[1]+", "+v[2],"en");
+      $("vNext").addEventListener("click",function(){drillIdx++;renderDrill();});
+    });
+    return;
+  }
+  var item=drillQueue[drillIdx];
+  var q=esc(item[0]).replace("___",'<span class="blank">_____</span>');
+  box.innerHTML=head+'<div class="card"><span class="tag">'+DRILLS[drillCat].label+'</span>'+
+   '<div class="qtext" style="margin-top:12px">'+q+'</div><div id="opts"></div><div id="whyBox"></div></div>';
+  var opts=$("opts");
+  var shuffledOpts=shuffle(item[1].map(function(o,idx){return {text:o,idx:idx};}));
+  shuffledOpts.forEach(function(entry){
+    var opt=entry.text,i=entry.idx;
+    var b=document.createElement("button");b.className="opt";b.textContent=opt;b.dataset.idx=i;
+    b.addEventListener("click",function(){
+      if(drillAnswered)return;drillAnswered=true;
+      var right=i===item[2];
+      if(right)drillScore++;
+      S.drillTotal++;if(right)S.drillRight++;save();
+      opts.querySelectorAll(".opt").forEach(function(o){
+        if(+o.dataset.idx===item[2])o.classList.add("right");
+        else if(+o.dataset.idx===i)o.classList.add("wrong");
+        o.disabled=true;
+      });
+      var full=item[0].replace("___",item[1][item[2]]);
+      $("whyBox").innerHTML='<div class="why"><b>'+esc(full)+'</b><br>'+esc(item[3])+
+       '<div class="rowbtns"><button class="btn small" id="dListen">'+PLAY_SVG+' Hear it</button>'+
+       '<button class="btn small" id="dNext">Next →</button></div></div>';
+      $("dListen").addEventListener("click",function(){speak(full,"en");});
+      $("dNext").addEventListener("click",function(){drillIdx++;renderDrill();});
+    });
+    opts.appendChild(b);
+  });
+}
+function verbTable(){
+  return '<div class="sec"><h2>The short list — 24 verbs</h2><p>Not 172. These 24 carry most of daily speech.</p>'+
+   '<div class="card" style="padding:6px 14px"><table><tr><th>Base</th><th>Past</th><th>Participle</th><th>Meaning</th></tr>'+
+   VERBS.map(function(v){return '<tr><td>'+esc(v[0])+'</td><td>'+esc(v[1])+'</td><td>'+esc(v[2])+'</td><td style="color:var(--mut)">'+esc(v[3])+'</td></tr>';}).join("")+
+   '</table></div></div>';
+}
+
+/* ============ stats ============ */
+function renderStats(){
+  var doneSc=Object.keys(S.completed).length;
+  var acc=S.drillTotal?Math.round(S.drillRight/S.drillTotal*100)+"%":"—";
+  $("statsGrid").innerHTML=
+    statBox(S.streak,"day streak")+statBox(S.sessions,"10-min sessions")+
+    statBox(S.minutes,"minutes trained")+statBox(doneSc+" / 18","scenarios finished")+
+    statBox(S.wordsReviewed,"words reviewed")+statBox(allWords().length,"words in deck")+
+    statBox(acc,"drill accuracy")+statBox(S.drillTotal,"drill answers");
+  var bars="",max=1,days=[];
+  for(var i=6;i>=0;i--){
+    var d=new Date();d.setDate(d.getDate()-i);
+    var n=S.activity[todayStr(d)]||0;days.push({d:d,n:n});if(n>max)max=n;
+  }
+  days.forEach(function(x,i){
+    bars+='<div class="bar'+(i===6?" today":"")+'"><i style="height:'+Math.max(4,Math.round(x.n/max*88))+'px"></i><span>'+
+      x.d.toLocaleDateString("en-GB",{weekday:"narrow"})+" "+x.n+'</span></div>';
+  });
+  $("weekBars").innerHTML=bars;
+  $("doneSub").textContent=doneSc?doneSc+" finished. Replay one and beat your score.":"None yet — your first scenario is waiting in Talk.";
+  $("doneList").innerHTML=SCENARIOS.filter(function(s){return S.completed[s.id];}).map(function(s){
+    return '<div><b>'+esc(s.title)+'</b><span>best '+S.completed[s.id].score+'% · '+esc(S.completed[s.id].date)+'</span></div>';
+  }).join("");
+}
+
+/* ============ settings ============ */
+function renderSettings(){
+  $("setLang").value=S.settings.lang;
+  $("setRate").value=S.settings.rate;
+  rateLabel();
+  $("setAuto").classList.toggle("on",!!S.settings.autoplay);
+  $("micNote").innerHTML=SR?
+    "<b style='color:var(--ink)'>Microphone:</b> supported by this browser. The first tap will ask for permission — allow it, then speak in English or French depending on the exercise.":
+    "<b style='color:var(--ink)'>Microphone:</b> this browser does not offer speech recognition (or blocks it on local files). Everything still works by typing — and reading your answer out loud still trains your voice.";
+}
+function rateLabel(){
+  var r=S.settings.rate;
+  $("rateLbl").textContent=(r<0.8?"Slow — good for shadowing":r<1.05?"Normal":"Fast — challenge mode")+" ("+r.toFixed(2)+"×)";
+}
+$("setLang").addEventListener("change",function(){S.settings.lang=this.value;save();});
+$("setRate").addEventListener("input",function(){S.settings.rate=+this.value;rateLabel();save();});
+$("setAuto").addEventListener("click",function(){S.settings.autoplay=!S.settings.autoplay;this.classList.toggle("on",S.settings.autoplay);save();});
+$("testVoice").addEventListener("click",function(){
+  speak("Hello Naçr. Ten minutes a day, out loud. That is the whole secret.","en");
+  setTimeout(function(){speak("Bonjour Naçr. Dix minutes par jour, à voix haute.","fr");},4200);
+});
+var resetArmed=false;
+$("resetBtn").addEventListener("click",function(){
+  if(!resetArmed){resetArmed=true;this.textContent="Tap again to confirm";return;}
+  try{localStorage.removeItem(LS_KEY);}catch(e){}
+  location.reload();
+});
+
+/* ============ 1 Minute — original Sawt solo-speaking module ============ */
+/* Prompts written for Naçr. [lang, category, text] */
+var MINUTE_CATS={all:"All",entretien:"Entretien",vente:"Vente / setter",ista:"ISTA / projets",debat:"Débat",quotidien:"Casablanca",film:"Film",gym:"Gym"};
+var MINUTE_PROMPTS=[
+["en","entretien","Tell me who you are in one minute, without reading your CV."],
+["en","entretien","A recruiter asks why you changed direction. Answer calmly and clearly."],
+["en","entretien","Describe a hard day at work and what you did instead of quitting."],
+["en","entretien","What can you do in your first week that another beginner cannot?"],
+["en","vente","A client says: it is too expensive. Keep the conversation alive for one minute."],
+["en","vente","Explain to a busy shop owner why a short call is worth his time."],
+["en","vente","A prospect has not answered twice. Leave a voice message that earns a reply."],
+["en","ista","Present SilkRoot to a teacher who has never seen the site."],
+["en","ista","Explain Sellink with one concrete example, from company to confirmed sale."],
+["en","ista","Your team disagrees about a logo. Defend your choice without attacking anyone."],
+["en","debat","Is discipline more useful than motivation? Take one side and prove it."],
+["en","debat","Should a student work while studying, or protect his grades first?"],
+["en","debat","Money or free time at twenty-two? Choose one and explain the price."],
+["en","quotidien","Describe your neighbourhood in Casablanca to someone who will visit tomorrow."],
+["en","quotidien","Your tram is late and class starts soon. Tell the story as it happens."],
+["en","quotidien","What does a normal evening look like when nobody is watching?"],
+["en","film","Sell me a film you love without telling me the ending."],
+["en","film","A scene can move you when real life feels flat. Explain why, in your own words."],
+["en","film","If you directed one scene about ambition, what would the camera show?"],
+["en","gym","Explain your upper and lower split to a beginner who trains randomly."],
+["en","gym","You feel weak today but you came anyway. Talk yourself through the session."],
+["en","gym","What changed in your head before anything changed in the mirror?"],
+["en","debat","Is being alone a weakness, a choice, or a skill?"],
+["en","quotidien","Give a visitor three honest rules for surviving Casablanca traffic."],
+["fr","entretien","Présentez-vous en une minute, sans réciter votre CV."],
+["fr","entretien","Pourquoi voulez-vous travailler à distance comme setter ?"],
+["fr","entretien","Racontez un client difficile chez Orange et votre façon de gérer l'appel."],
+["fr","entretien","Votre français n'est pas parfait : transformez ce point en preuve de travail."],
+["fr","vente","Le prospect dit : envoyez-moi ça par message. Gardez-le au téléphone."],
+["fr","vente","Qualifiez un prospect : besoin, budget, délai, décision. Une minute, sans pression."],
+["fr","vente","Un commerçant n'a pas le temps. Obtenez dix minutes demain."],
+["fr","vente","Relancez un client silencieux depuis trois jours, avec respect et fermeté."],
+["fr","ista","Présentez SilkRoot : produit, cible, prix et preuve, en une minute."],
+["fr","ista","Expliquez Sellink à votre professeur, avec un seul exemple concret."],
+["fr","ista","Pourquoi la commission seulement après une vente confirmée ?"],
+["fr","ista","Présentez le travail de votre équipe NTSJ sans lire vos notes."],
+["fr","debat","Faut-il étudier le marketing à l'école ou vendre directement sur le terrain ?"],
+["fr","debat","Un diplôme protège-t-il encore, ou seules les compétences comptent ?"],
+["fr","debat","Travailler pour un salaire fixe ou risquer pour construire son projet ?"],
+["fr","quotidien","Décrivez un matin de cours à l'ISTA Inara, du réveil à la salle."],
+["fr","quotidien","Casablanca à dix-huit heures : décrivez les sons, les gens, le rythme."],
+["fr","quotidien","Expliquez à un étranger comment on prend un taxi ici sans se perdre."],
+["fr","film","Défendez un film que tout le monde trouve lent."],
+["fr","film","Un personnage froid mais logique : pourquoi vous le comprenez ?"],
+["fr","film","Racontez une scène de victoire sans dire le titre du film."],
+["fr","gym","Expliquez votre séance upper à un débutant, exercice par exercice."],
+["fr","gym","Manger assez avec un petit budget : votre méthode réelle."],
+["fr","gym","La régularité bat le talent : prouvez-le avec votre propre entraînement."],
+["dz","entretien","3awd liya chkoun nta f da9i9a, bla ma t9ra CV dyalek."],
+["dz","entretien","Sewlek wahed: 3lach nkhdoumk nta w machi wahed akhor? Jawb b thi9a."],
+["dz","entretien","Hki 3la nhar s3ib f lkhdma w kifach kmltih bla ma threb."],
+["dz","vente","Client gal lik: ghali bzaf. Khlih ykml m3ak lhedra."],
+["dz","vente","Tajer ma3ndoch lwa9t. 9n3o y3tik 3achra d9aya9 ghda."],
+["dz","vente","Wahed ma jawbekch joj merrat. Khli lih vocal ykhalih yjawb."],
+["dz","vente","Chrah l chi wahed chno hiya setter, b mital wahed sahal."],
+["dz","ista","9ddm SilkRoot l ostad ma chafch site 9bel."],
+["dz","ista","Chrah Sellink l Tarik w Soufian w Jamal f da9i9a, b mital dyal souk."],
+["dz","ista","3lach commission ghir mn b3d ma t2kked lbi3a?"],
+["dz","ista","Hki 3la projet dyalkom NTSJ: chkoun dar chno, w chno t3llmti."],
+["dz","debat","Discipline wla motivation? Khtar waheda w dfa3 3liha."],
+["dz","debat","Talib ykhdem w y9ra f nafs lwa9t, wla yrakkez ghir 3la l9raya?"],
+["dz","debat","Lflos wla lwa9t lhorr f 3omr 22? Khtar w gol taman dyal ikhtiyar."],
+["dz","quotidien","Wsaf lhouma dyalek f Casa l wahed ghadi yji ghda."],
+["dz","quotidien","Tram t3ttel w l9ism ghadi ybda. 3awd l9issa kifach w9a3t."],
+["dz","quotidien","Kifach kaydouz 3ndek lil 3adi, mli ma kaychoufek hta wahed?"],
+["dz","quotidien","3ti l za2ir tlata dyal 9awa3id bach yb9a hay f tri9 dyal Casa."],
+["dz","film","Bi3 liya film katbghih bla ma tgol liya nihaya dyalo."],
+["dz","film","3lach chi mchhed f film kayhrrkek, w lhayat lha9i9iya barda?"],
+["dz","film","Ila knti mokhrij, chno ghadi tswwer 3la tomouh f mchhed wahed?"],
+["dz","gym","Chrah upper lower l wahed yalah bda w kaytrini bla plan."],
+["dz","gym","Lyom 3yan walakin jiti l la salle. Hder m3a rasek bach tkml."],
+["dz","gym","Chno tbddel f rasek 9bel ma ytbddel chi haja f lmraya?"]
+];
+var FILLERS={
+ en:["um","uh","erm","like","you know","actually","basically","i mean"],
+ fr:["euh","ben","donc","en fait","alors","quoi","genre","du coup"],
+ dz:["ya3ni","za3ma","يعني","زعما","euh","donc","en fait","b7al"]
+};
+function normMeasure(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’]/g,"").replace(/[^a-z0-9\u0600-\u06FF ]/g," ").replace(/\s+/g," ").trim();}
+function measureSpeech(text,durationSec,lang){
+  var clean=normMeasure(text),words=clean?clean.split(" "):[];
+  var hay=" "+clean+" ",detail={},fillerCount=0;
+  (FILLERS[lang]||FILLERS.en).forEach(function(f){
+    var needle=" "+normMeasure(f)+" ",n=0,i=0;
+    while((i=hay.indexOf(needle,i))>-1){n++;i+=needle.length-1;}
+    if(n){detail[f]=n;fillerCount+=n;}
+  });
+  var parts=String(text||"").split(/[.!?…]+/).map(function(x){return x.trim();}).filter(Boolean);
+  var sentenceCount=words.length?Math.max(1,parts.length):0;
+  var longSentences=parts.filter(function(x){var c=normMeasure(x);return c&&c.split(" ").length>25;}).length;
+  var repeated=[],counts={};
+  words.forEach(function(w,i){
+    if(i&&w===words[i-1]&&repeated.indexOf(w+" "+w)<0)repeated.push(w+" "+w);
+    if(w.length>3)counts[w]=(counts[w]||0)+1;
+  });
+  Object.keys(counts).forEach(function(w){if(counts[w]>=4)repeated.push(w+" ×"+counts[w]);});
+  var dur=Math.max(0,Math.round(durationSec||0));
+  return {duration:dur,words:words.length,wpm:dur?Math.round(words.length/dur*60):0,
+    fillers:fillerCount,fillerDetail:detail,sentences:sentenceCount,longSentences:longSentences,repeated:repeated};
+}
+function dailyPrompt(){return MINUTE_PROMPTS[daySeed()%MINUTE_PROMPTS.length];}
+var mPrompt=null,mLang="all",mCat="all",mTimer=null,mPhase="idle",mStart=0,mTarget=60,mRec=null,mFinal="",mRecorder=null,mChunks=[],mStream=null,mAudioUrl="",mSaved=false,mWantAudio=true;
+function mPool(){return MINUTE_PROMPTS.filter(function(p){return (mLang==="all"||p[0]===mLang)&&(mCat==="all"||p[1]===mCat);});}
+function mLangName(l){return {en:"English",fr:"Français",dz:"Darija"}[l]||l;}
+function renderMinute(){
+  if(mPhase!=="idle")return;
+  if(!mPrompt)mPrompt=dailyPrompt();
+  var box=$("minuteBox");
+  box.innerHTML='<div class="chiprow" id="mLangs">'+["all","en","fr","dz"].map(function(l){return '<button class="chip'+(mLang===l?" on":"")+'" data-l="'+l+'">'+(l==="all"?"All":mLangName(l))+'</button>';}).join("")+'</div>'+
+  '<div class="chiprow" id="mCats">'+Object.keys(MINUTE_CATS).map(function(c){return '<button class="chip'+(mCat===c?" on":"")+'" data-c="'+c+'">'+MINUTE_CATS[c]+'</button>';}).join("")+'</div>'+
+  '<div class="card"><span class="tag">'+mLangName(mPrompt[0])+' · '+MINUTE_CATS[mPrompt[1]]+(mPrompt===dailyPrompt()?" · topic of the day":"")+'</span>'+
+  '<div class="promptbox">'+esc(mPrompt[2])+'</div>'+
+  '<p style="color:var(--mut);font-size:14px">Structure to aim for: ouverture → idée → exemple → conclusion. '+MINUTE_PROMPTS.length+' original topics.</p>'+
+  '<div class="rowbtns"><button class="btn ghost small" id="mRandom">Another topic</button><button class="btn ghost small" id="mDaily">Topic of the day</button></div>'+
+  '<div class="verbgrid" style="margin-top:16px">'+
+  '<label style="color:var(--mut);font-size:13.5px">Preparation<select id="mPrep" style="width:100%;margin-top:6px"><option value="0">0 s — direct</option><option value="15" selected>15 s</option><option value="30">30 s</option></select></label>'+
+  '<label style="color:var(--mut);font-size:13.5px">Speaking<select id="mDur" style="width:100%;margin-top:6px"><option value="30">30 s</option><option value="60" selected>60 s</option><option value="120">120 s</option></select></label></div>'+
+  '<label class="check"><input type="checkbox" id="mAudio" '+(mWantAudio?"checked":"")+'><span>Record my voice too, if the browser allows it<small style="display:block;color:var(--mut)">Playback only — the audio is not saved in history.</small></span></label>'+
+  '<div class="rowbtns"><button class="btn" id="mStart">Start</button></div>'+
+  '<p style="color:var(--dim);font-size:13px;margin-top:10px">'+(SR?"Microphone transcription is available in this browser. You can also type.":"No speech recognition in this browser — type what you say, the measures still work.")+' Long pauses are not measured: browser timestamps are not reliable enough, so Sawt does not invent them.</p></div>';
+  $("mLangs").addEventListener("click",function(e){var b=e.target.closest("[data-l]");if(!b)return;mLang=b.dataset.l;var p=mPool();if(p.length)mPrompt=p[Math.floor(Math.random()*p.length)];renderMinute();});
+  $("mCats").addEventListener("click",function(e){var b=e.target.closest("[data-c]");if(!b)return;mCat=b.dataset.c;var p=mPool();if(p.length)mPrompt=p[Math.floor(Math.random()*p.length)];renderMinute();});
+  $("mRandom").addEventListener("click",function(){var p=mPool();if(p.length)mPrompt=p[Math.floor(Math.random()*p.length)];renderMinute();});
+  $("mDaily").addEventListener("click",function(){mPrompt=dailyPrompt();renderMinute();});
+  $("mStart").addEventListener("click",function(){
+    mWantAudio=$("mAudio").checked;mTarget=+$("mDur").value;
+    var prep=+$("mPrep").value;
+    if(prep)runCountdown("prep",prep);else startSpeaking();
+  });
+}
+function mScreen(label,seconds,extra){
+  $("minuteBox").innerHTML='<div class="card"><span class="tag">'+esc(label)+'</span><div class="promptbox">'+esc(mPrompt[2])+'</div>'+
+  '<div class="bigtimer" id="mClock">'+seconds+'</div><div class="progress"><i id="mBar" style="width:100%"></i></div>'+(extra||"")+'</div>';
+}
+function runCountdown(phase,seconds){
+  mPhase=phase;mScreen(phase==="prep"?"Prépare — 3 idées, pas un script":"Speak",seconds,
+    phase==="prep"?'<div class="rowbtns"><button class="btn" id="mSkip">Start now</button></div>':"");
+  if($("mSkip"))$("mSkip").addEventListener("click",function(){clearInterval(mTimer);startSpeaking();});
+  var end=Date.now()+seconds*1000;
+  clearInterval(mTimer);
+  mTimer=setInterval(function(){
+    var left=Math.max(0,end-Date.now());
+    if($("mClock"))$("mClock").textContent=Math.ceil(left/1000);
+    if($("mBar"))$("mBar").style.width=(left/(seconds*1000)*100)+"%";
+    if(left<=0){clearInterval(mTimer);if(phase==="prep")startSpeaking();}
+  },200);
+}
+function startSpeaking(){
+  mPhase="speaking";mFinal="";mSaved=false;mAudioUrl="";mChunks=[];mStart=Date.now();
+  mScreen("Speak — "+mLangName(mPrompt[0]),mTarget,
+    '<div class="transcript" id="mLive" aria-live="polite"></div>'+
+    '<textarea id="mText" placeholder="Transcript appears here — or type what you say"></textarea>'+
+    '<p id="mMicMsg" style="color:var(--mut);font-size:13.5px"></p>'+
+    '<div class="rowbtns"><button class="btn" id="mFinish">Finish now</button></div>');
+  $("mFinish").addEventListener("click",finishSpeaking);
+  var end=Date.now()+mTarget*1000;clearInterval(mTimer);
+  mTimer=setInterval(function(){
+    var left=Math.max(0,end-Date.now());
+    if($("mClock"))$("mClock").textContent=Math.ceil(left/1000);
+    if($("mBar"))$("mBar").style.width=(left/(mTarget*1000)*100)+"%";
+    if(left<=0)finishSpeaking();
+  },200);
+  startMinuteMic();
+}
+function startMinuteMic(){
+  if(SR){
+    try{
+      mRec=new SR();mRec.lang=mPrompt[0]==="fr"?"fr-FR":mPrompt[0]==="dz"?"ar-MA":"en-US";
+      mRec.interimResults=true;mRec.continuous=true;mRec.maxAlternatives=1;
+      mRec.onresult=function(ev){
+        var interim="";
+        for(var i=ev.resultIndex;i<ev.results.length;i++){
+          if(ev.results[i].isFinal)mFinal+=ev.results[i][0].transcript+" ";
+          else interim+=ev.results[i][0].transcript;
+        }
+        if($("mLive"))$("mLive").textContent=(mFinal+interim).trim();
+        if($("mText"))$("mText").value=(mFinal+interim).trim();
+      };
+      mRec.onerror=function(){if($("mMicMsg"))$("mMicMsg").textContent="Transcription stopped or blocked — keep speaking, then type the essentials.";};
+      mRec.onend=function(){if(mPhase==="speaking"){try{mRec.start();}catch(e){}}};
+      mRec.start();
+    }catch(e){if($("mMicMsg"))$("mMicMsg").textContent="Microphone unavailable — type instead.";}
+  }
+  if(mWantAudio&&navigator.mediaDevices&&window.MediaRecorder){
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      mStream=stream;
+      if(mPhase!=="speaking"){stream.getTracks().forEach(function(t){t.stop();});return;}
+      mRecorder=new MediaRecorder(stream);
+      mRecorder.ondataavailable=function(e){if(e.data&&e.data.size)mChunks.push(e.data);};
+      mRecorder.start();
+    }).catch(function(){if($("mMicMsg"))$("mMicMsg").textContent="Audio recording not permitted — transcription / typing still work.";});
+  }
+}
+function finishSpeaking(){
+  if(mPhase!=="speaking")return;
+  mPhase="done";clearInterval(mTimer);
+  var elapsed=Math.min(mTarget,Math.max(1,(Date.now()-mStart)/1000));
+  var text=($("mText")?$("mText").value:"")||mFinal;
+  try{if(mRec){mRec.onend=null;mRec.stop();}}catch(e){}
+  var show=function(){renderMinuteResult(text,elapsed);};
+  if(mRecorder&&mRecorder.state!=="inactive"){
+    mRecorder.onstop=function(){
+      try{mAudioUrl=URL.createObjectURL(new Blob(mChunks,{type:mRecorder.mimeType||"audio/webm"}));}catch(e){}
+      if(mStream)mStream.getTracks().forEach(function(t){t.stop();});
+      show();
+    };
+    try{mRecorder.stop();}catch(e){show();}
+  }else{if(mStream)mStream.getTracks().forEach(function(t){t.stop();});show();}
+}
+function renderMinuteResult(text,elapsed){
+  var m=measureSpeech(text,elapsed,mPrompt[0]);
+  var detail=Object.keys(m.fillerDetail).map(function(k){return k+" ×"+m.fillerDetail[k];}).join(", ")||"none found";
+  $("minuteBox").innerHTML='<div class="card"><span class="tag">Local measures — not AI, no grammar score</span>'+
+  '<div class="promptbox">'+esc(mPrompt[2])+'</div>'+
+  '<div class="strip">'+statBox(m.duration+" s","real duration")+statBox(m.words,"words")+statBox(m.wpm,"words / minute")+statBox(m.fillers,"fillers")+'</div>'+
+  '<div class="vocab" style="margin-top:12px"><div><b>Fillers</b><span>'+esc(detail)+'</span></div>'+
+  '<div><b>Sentences</b><span>'+m.sentences+' · '+m.longSentences+' over 25 words</span></div>'+
+  '<div><b>Repeated</b><span>'+esc(m.repeated.join(", ")||"nothing obvious")+'</span></div></div>'+
+  (mAudioUrl?'<audio controls src="'+mAudioUrl+'"></audio>':"")+
+  '<h3 class="disp" style="margin:20px 0 4px">Self-check — toi qui juges</h3>'+
+  [["ouverture","Ouverture — j’ai posé le sujet sans tourner"],["idee","Idée — une idée claire, pas cinq"],["exemple","Exemple — un fait concret de ma vie"],["conclusion","Conclusion — j’ai fermé proprement"]].map(function(c){
+    return '<label class="check"><input type="checkbox" data-check="'+c[0]+'"><span>'+c[1]+'</span></label>';}).join("")+
+  '<textarea id="mNote" placeholder="Note pour la prochaine fois (optionnel)"></textarea>'+
+  '<div class="model"><div class="who">Transcript</div>'+esc(text||"(empty — speak or type next round)")+'</div>'+
+  '<div class="rowbtns"><button class="btn" id="mSave">Save round</button><button class="btn ghost" id="mAgain">New topic</button></div>'+
+  '<p id="mSavedMsg" style="color:var(--teal);font-weight:600"></p></div>';
+  $("mSave").addEventListener("click",function(){
+    if(mSaved)return;mSaved=true;
+    var checks={};document.querySelectorAll("[data-check]").forEach(function(c){checks[c.dataset.check]=c.checked;});
+    S.minuteHistory=S.minuteHistory||[];
+    S.minuteHistory.unshift({date:todayStr(),prompt:mPrompt[2],lang:mPrompt[0],cat:mPrompt[1],
+      duration:m.duration,words:m.words,wpm:m.wpm,fillers:m.fillers,transcript:text,checks:checks,note:$("mNote").value.trim()});
+    S.minuteHistory=S.minuteHistory.slice(0,100);
+    markStep("minute");bumpActivity();save();renderMinuteHistory();
+    $("mSavedMsg").textContent="Saved. Streak and today's session updated.";this.disabled=true;
+  });
+  $("mAgain").addEventListener("click",function(){mPhase="idle";var p=mPool();mPrompt=p[Math.floor(Math.random()*p.length)]||dailyPrompt();renderMinute();});
+}
+function renderMinuteHistory(){
+  var h=S.minuteHistory||[],last=h.slice(0,10).reverse(),max=1;
+  last.forEach(function(x){if(x.wpm>max)max=x.wpm;});
+  $("minuteChart").innerHTML=last.length?last.map(function(x){
+    return '<div class="bar"><i style="height:'+Math.max(4,Math.round(x.wpm/max*88))+'px"></i><span>'+x.wpm+'</span></div>';}).join("")
+    :'<p style="color:var(--mut)">No round saved yet. One minute is enough to start the line.</p>';
+  $("minuteHistory").innerHTML=h.slice(0,10).map(function(x){
+    return '<div><b>'+esc(x.date)+' · '+mLangName(x.lang)+'</b><span>'+x.duration+' s · '+x.wpm+' wpm · '+x.fillers+' fillers<br>'+esc(x.prompt)+'</span></div>';}).join("");
+}
+
+
+/* ============ init ============ */
+shadowLang=S.settings.lang;syncShadowChips();
+renderHome();renderScenarioList();renderShadow();startDrill();
+</script>
+</body>
+</html>
