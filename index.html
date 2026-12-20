@@ -884,7 +884,7 @@ function renderAnswer(turn){
    '<div class="lbl"><b id="micLbl">'+(SR?"Tap and speak":"Microphone not available here")+'</b>'+
    '<span>'+(SR?"Speak in "+(sc.lang==="fr"?"French":"English")+". Tap again to stop.":"Type your answer below — it works exactly the same.")+'</span></div></div>'+
    '<div class="transcript" id="transcript" aria-live="polite"></div>'+
-   '<textarea id="typeBox" placeholder="…or type your answer here" '+(SR?"hidden":"")+'>'+'</textarea>'+
+   '<textarea id="typeBox" aria-label="Your answer" placeholder="…or type your answer here" '+(SR?"hidden":"")+'>'+'</textarea>'+
    '<div class="rowbtns"><button class="btn" id="checkBtn">Check my answer</button>'+
    (SR?'<button class="linkbtn" id="typeToggle">Type instead</button>':"")+
    '<button class="linkbtn" id="skipBtn">I\'m stuck — show me</button></div>'+
@@ -1013,7 +1013,7 @@ function renderShadow(){
    '<div class="lbl"><b id="shadowLbl">'+(SR?"Now repeat it — same rhythm":"Microphone unavailable — type it from memory")+'</b>'+
    '<span>Don\'t read word by word. Copy the music.</span></div></div>'+
    '<div class="transcript" id="shadowTranscript"></div>'+
-   '<textarea id="shadowType" placeholder="…or type what you said" '+(SR?"hidden":"")+'>'+'</textarea>'+
+   '<textarea id="shadowType" aria-label="What you said" placeholder="…or type what you said" '+(SR?"hidden":"")+'>'+'</textarea>'+
    '<div class="rowbtns"><button class="btn" id="shadowCheck">Compare</button>'+
    (SR?'<button class="linkbtn" id="shadowTypeToggle">Type instead</button>':"")+
    '<button class="btn ghost" id="shadowNext">Next phrase →</button></div>'+
@@ -1413,7 +1413,7 @@ function startSpeaking(){
   mPhase="speaking";mFinal="";mSaved=false;mAudioUrl="";mChunks=[];mStart=Date.now();
   mScreen("Speak — "+mLangName(mPrompt[0]),mTarget,
     '<div class="transcript" id="mLive" aria-live="polite"></div>'+
-    '<textarea id="mText" placeholder="Transcript appears here — or type what you say"></textarea>'+
+    '<textarea id="mText" aria-label="Transcript" placeholder="Transcript appears here — or type what you say"></textarea>'+
     '<p id="mMicMsg" style="color:var(--mut);font-size:13.5px"></p>'+
     '<div class="rowbtns"><button class="btn" id="mFinish">Finish now</button></div>');
   $("mFinish").addEventListener("click",finishSpeaking);
@@ -1484,7 +1484,7 @@ function renderMinuteResult(text,elapsed){
   '<h3 class="disp" style="margin:20px 0 4px">Self-check — toi qui juges</h3>'+
   [["ouverture","Ouverture — j’ai posé le sujet sans tourner"],["idee","Idée — une idée claire, pas cinq"],["exemple","Exemple — un fait concret de ma vie"],["conclusion","Conclusion — j’ai fermé proprement"]].map(function(c){
     return '<label class="check"><input type="checkbox" data-check="'+c[0]+'"><span>'+c[1]+'</span></label>';}).join("")+
-  '<textarea id="mNote" placeholder="Note pour la prochaine fois (optionnel)"></textarea>'+
+  '<textarea id="mNote" aria-label="Note pour la prochaine fois" placeholder="Note pour la prochaine fois (optionnel)"></textarea>'+
   '<div class="model"><div class="who">Transcript</div>'+esc(text||"(empty — speak or type next round)")+'</div>'+
   '<div class="rowbtns"><button class="btn" id="mSave">Save round</button><button class="btn ghost" id="mAgain">New topic</button></div>'+
   '<p id="mSavedMsg" style="color:var(--teal);font-weight:600"></p></div>';
